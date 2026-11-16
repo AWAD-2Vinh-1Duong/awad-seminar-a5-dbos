@@ -1,5 +1,5 @@
 # Process Log: [Name of Member]
-
+Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
 ## [YYYY-MM-DD]
