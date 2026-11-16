@@ -1,14 +1,16 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
 
-# AI-LOG 2 - hh:mm - dd/mm/yyyy
+# AI-LOG 2 - 00:05 - 17/11/2026
 **Asked for:** 
 
-**Tools used::**
+Implement Task T02 by creating a plain Node.js ESM baseline agent with exactly 10 sequential mock-only workflow steps, start/end logging, state tracking, and execution metrics.
 
-**Changed:**
+**Tools used::** GitHub Copilot, workspace file tools, Node.js validation
 
-**Rejected:**
+**Changed:** Added `src/baseline/agent.js` and enabled ESM with `"type": "module"` in `package.json`.
+
+**Rejected:** Real LLM SDKs and network APIs; no external dependencies were added.
 
 
 # AI-LOG 1 - 23:00 - 16/11/2026

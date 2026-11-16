@@ -1,5 +1,5 @@
 # Process Log: [Name of Member]
-
+Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
 ## [YYYY-MM-DD]
@@ -10,6 +10,16 @@ Please log your daily progress using the format below. Add a new entry for every
   * [Describe any bugs, knowledge gaps, or blockers]
 * **Next steps for tomorrow:**
   * [Plan for next session]
+  * [Time spent: X hours]
+
+## [2026-11-17]
+* **Tasks Completed today:**
+  * [T02] Created the plain Node.js ESM baseline agent with exactly 10 sequential workflow steps.
+  * Added mock tool/LLM calls, state tracking, step boundary logs, token counting, and execution timing.
+* **Issues / Blockers encountered:**
+  * No blockers. Real LLM APIs were intentionally excluded to preserve the zero-cost constraint.
+* **Next steps for tomorrow:**
+  * Review the baseline workflow against the future durable implementation.
   * [Time spent: X hours]
 
 ---
