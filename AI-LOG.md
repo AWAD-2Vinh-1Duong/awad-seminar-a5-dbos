@@ -1,6 +1,16 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
 
+# AI-LOG 3 - 17/11/2026
+**Asked for:** Create `context-16-11-26.md` so another AI can quickly understand the project constraints, workflow, current Task 02 status, and next steps.
+
+**Tools used::** GitHub Copilot, workspace file tools
+
+**Changed:** Added `context-16-11-26.md` with project rules, Task 02 implementation details, validation status, and handoff steps.
+
+**Rejected:** No code or measurement logic was changed.
+
+
 # AI-LOG 2 - 00:05 - 17/11/2026
 **Asked for:** 
 

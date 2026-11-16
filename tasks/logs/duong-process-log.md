@@ -2,6 +2,15 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-11-17] - Session Context
+* **Tasks Completed today:**
+  * Created `context-16-11-26.md` to document project constraints, Task 02 status, and handoff steps for future AI agents.
+* **Issues / Blockers encountered:**
+  * Node.js and npm are not available on `PATH`, so runtime validation remains pending.
+* **Next steps for tomorrow:**
+  * Continue with the matching DBOS durable workflow and measurement setup.
+  * [Time spent: X hours]
+
 ## [YYYY-MM-DD]
 * **Tasks Completed today:**
   * [Task 1] [Notes]
