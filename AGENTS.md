@@ -1,5 +1,6 @@
 # AGENTS.md — Rules for coding agents on Seminar A5 (DBOS Durable Execution)
-- Read README.md (awad-seminar-a5-dbos\README.md) first, each AI's prompt must be logged into "awad-seminar-a5-dbos\AI-LOG.md"
+- Read README.md (awad-seminar-a5-dbos\README.md) first, each AI's prompt must be logged into "awad-seminar-a5-dbos\AI-LOG.md". Each task completed must be log into the author's process-log file in "awad-seminar-a5-dbos\tasks\logs"
+- Read the process-log files (of each member) in "awad-seminar-a5-dbos\tasks\logs" to update the context of the tasks
 Read this carefully before writing any code or tests for this repository. This project is an academic measurement study comparing a plain Node.js workflow (Baseline) against a DBOS Durable Workflow (Change).
 
 ## 1. Stack
