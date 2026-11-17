@@ -1,6 +1,26 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
 
+# AI-LOG 5 - 17/11/2026
+**Asked for:** Explain the difference between the Change and the Baseline and the 10 steps; list remaining work; then use the compose file's port (5432) and finish the remaining T03 items.
+
+**Tools used:** Claude Code (Sonnet 5.5), Node.js 22.22.3 and 24.18.0, Docker
+
+**Changed:** Set the default DB URL in `src/change/run.js` and the compose comment to port 5432 (this supersedes the port 5455 mentioned in AI-LOG 4). Added `src/baseline/run.js` and the `start:baseline` script. Corrected the Database line in `AGENTS.md` (Postgres only). Added `tasks/contexts/context-17-11-26.md` and updated the process log. Re-verified on port 5432: normal run of both versions, and kill-at-Step-6 then resume of the durable version on Node 22.22.3.
+
+**Rejected:** No baseline logic was changed. Timing values from these single manual runs are not metrics and must not be used in the report.
+
+
+# AI-LOG 4 - 17/11/2026
+**Asked for:** Implement Task T03: convert the baseline 10-step agent into a DBOS durable workflow with a reproducible local database. Before that, read the repo and explain "durable workflow" and "DBOS".
+
+**Tools used:** Claude Code (Sonnet 5.5), official DBOS docs (docs.dbos.dev), Node.js, Docker
+
+**Changed:** Added `src/change/agent.js` (same 10 steps, mocks, prompts and delays as the baseline, each step wrapped in `DBOS.runStep`), `src/change/run.js` (entry point with fixed workflow ID), `docker-compose.yml` (Postgres 16 on host port 5455), `.gitignore`, the `@dbos-inc/dbos-sdk` dependency and the `start:durable` / `db:*` npm scripts. Verified manually: a normal run completes 10 steps (750 tokens); a run killed with SIGKILL at the start of Step 6 resumed after restart, skipped Steps 1-5 and re-executed only Step 6. All 10 checkpoints appear in `dbos.operation_outputs`.
+
+**Rejected:** SQLite as the DBOS database. The AGENTS.md stack lists "SQLite or Dockerized PostgreSQL", but the DBOS TypeScript docs state that DBOS requires Postgres, so Docker Postgres was used. Default ports 5432/5433 were already taken on the author's machine, so port 5455 was chosen. `src/baseline/agent.js` was deliberately NOT refactored; the mock functions are duplicated in `src/change/agent.js` and must be kept in sync by hand.
+
+
 # AI-LOG 3 - 17/11/2026
 **Asked for:** Create `context-16-11-26.md` so another AI can quickly understand the project constraints, workflow, current Task 02 status, and next steps.
 

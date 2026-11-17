@@ -8,7 +8,7 @@ Read this carefully before writing any code or tests for this repository. This p
 - **Runtime:** Node.js 22 LTS, ESM, TypeScript/JavaScript.
 - **Baseline (The control):** Plain Node.js script executing a 10-step AI Agent workflow.
 - **Change (The variable):** DBOS (Database OS) framework providing durable execution.
-- **Database (for DBOS):** Local SQLite or Dockerized PostgreSQL (must be reproducible on any reviewer's machine).
+- **Database (for DBOS):** Dockerized PostgreSQL 16 via `docker-compose.yml` on host port 5432 (`npm run db:up`). SQLite is NOT an option: DBOS for TypeScript requires Postgres. Must be reproducible on any reviewer's machine.
 - **LLM API:** Strictly MOCKED. The agent simulates LLM latency and token counts but never calls OpenAI/Anthropic/Gemini APIs to maintain zero cost.
 
 ## 2. Commands
