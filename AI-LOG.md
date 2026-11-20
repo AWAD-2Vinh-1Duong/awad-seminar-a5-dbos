@@ -1,5 +1,14 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 6 - 17/11/2026
+**Asked for:** First task in role-tasks.md (Thế Vinh): review whether the stack decisions in `AGENTS.md` fit the project and whether `AGENTS.md` has problems against the Seminar requirements.
+
+**Tools used:** Claude Code (Opus 5.5), reading the repository files and the Seminar brief
+
+**Changed:** `AGENTS.md`: runtime set to plain JavaScript ESM (the repo has no TypeScript, so the `npm run build` command was removed); added fresh-clone prerequisites (`npm ci`, Docker) and the `db:*` commands; `npm run measure` must reset the database itself; added exact definitions for kill point, re-executed steps, re-executed LLM calls and checkpointing overhead; log order fixed to "newest at the top"; chaos script path set to `src/scripts/measure.js`. `context-for-agents.md`: removed SQLite (DBOS for TypeScript needs Postgres).
+
+**Rejected:** No code, mock delay or workflow logic was changed. The rule "never push directly to `main`" was kept, although every commit so far went straight to `main`; the team must decide whether to follow it or drop it.
+
 
 # AI-LOG 5 - 17/11/2026
 **Asked for:** Explain the difference between the Change and the Baseline and the 10 steps; list remaining work; then use the compose file's port (5432) and finish the remaining T03 items.

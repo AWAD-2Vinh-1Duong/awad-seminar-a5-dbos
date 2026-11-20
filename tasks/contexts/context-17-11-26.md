@@ -29,3 +29,11 @@ Read `context-16-11-26.md` first for the project rules. This file only adds what
 
 - Mock functions are duplicated between baseline and change; consider a shared module (needs Duong's agreement).
 - T04, T05, T06, T07 and everything after are not started.
+
+## Update: AGENTS.md review (Thế Vinh, same day)
+
+- Branch `docs/agents-review`. `AGENTS.md` now defines the metrics exactly; T04/T05/T06 must follow those definitions (section 3, "Metric definitions").
+- The stack is plain JavaScript ESM on Node 22. There is no TypeScript and no `npm run build`.
+- A reviewer must only need `npm ci` then `npm run measure`; the measure script resets Postgres itself.
+- Kill points are fixed or seeded and written to the raw log; both engines are killed at the same Step K.
+- Open question for the team: all commits so far went straight to `main`, against the "never push to main" rule.

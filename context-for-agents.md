@@ -10,7 +10,7 @@ Our experiment is designed to answer this exact question:
 
 ## 3. System Architecture & Core Rules
 - **The Baseline (Control):** A plain Node.js script running a 10-step AI Agent workflow. If it gets killed at step 6, restarting it means running from step 1 again.
-- **The Change (Variable):** The exact same 10-step workflow, but wrapped in **DBOS Durable Workflows** backed by a local database (SQLite/Postgres). If killed at step 6, it should resume exactly at step 6.
+- **The Change (Variable):** The exact same 10-step workflow, but wrapped in **DBOS Durable Workflows** backed by a local Postgres database (Docker; DBOS for TypeScript does not support SQLite). If killed at step 6, it should resume exactly at step 6.
 - **Zero-Cost Constraint:** Real LLM APIs (OpenAI/Gemini) are **STRICTLY MOCKED**. The agent simulates LLM logic, token counting, and latency. This ensures the study costs $0 and can be re-run by anyone without needing an API key.
 - **Chaos Engineering:** We intentionally inject a `process.exit(1)` mid-run to simulate a server crash or timeout.
 - **Reproducibility:** A Red-team reviewer must be able to clone this repo and run `npm run measure` to reproduce all logs and statistics automatically.
