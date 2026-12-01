@@ -35,7 +35,7 @@
 * [ ] **[T09]** Viết nội dung cốt lõi của `REPORT.md`: Câu hỏi nghiên cứu, mô tả môi trường (setup), định nghĩa Baseline/Change, và giải thích bản chất của lãng phí khi tiến trình sập.
 
 
-* [ ] **[T10]** Thực hiện Fact-check: Kiểm chứng các version, API, ngày phát hành từ tài liệu chính thức (official docs) và đưa vào báo cáo.
+* [x] **[T10]** Kiểm chứng phiên bản, API và ngày phát hành. [Kết quả, trích dẫn và đoạn văn để tích hợp vào báo cáo](../docs/fact-check.md).
 
 
 * [ ] **[T11]** Viết phần "Findings and recommendation" trong `REPORT.md`: Báo cáo số liệu, giới hạn đo lường, và khuyến nghị khi nào không nên dùng hệ thống lưu trạng thái.

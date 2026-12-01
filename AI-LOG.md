@@ -1,5 +1,29 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 10 - 01/12/2026
+**Asked for:** “ok đẩy lên nhánh main giúp tôi”
+
+**Scope:** Publish the T10 documentation, checklist updates, and session logs to `origin/main` as requested.
+
+# AI-LOG 9 - 01/12/2026
+**Asked for:** “ok làm tiếp task 10 giúp tôi”
+
+**Tools used:** Codex, official DBOS, npm, Node.js and PostgreSQL sources, the npm registry, and the locally installed DBOS SDK.
+
+**Completed:** Verified versions, release dates, checkpoint persistence, and local recovery. Added `docs/fact-check.md` with report-ready text and references, marked the fact-check complete, and created a dated handoff context. The report-ready material is in the fact-check document because AGENTS.md requires prior permission to edit `REPORT.md`.
+
+# AI-LOG 8 - 01/12/2026
+**Asked for:** “hiện tại còn làm gì vạy”
+
+**Completed:** Rechecked the task checklist, role assignments, npm scripts, and submission files. Summarized the pending work and the dependencies for Quang Vinh's tasks.
+
+# AI-LOG 7 - 01/12/2026
+**Asked for:** “hãy đọc dự án và giải thích giúp tôi dự án đang làm gì rồi”
+
+**Tools used:** Codex, repository files, Git, and Node.js.
+
+**Completed:** Read the workflow implementations, configuration, task logs, and submission files. Ran the Baseline on Node.js 24.18.0 and observed all 10 steps complete with 750 mock tokens. Confirmed that the current checkout has no measurement command or raw results. The DBOS crash recovery example is from the prior manual test recorded in the project logs.
+
 # AI-LOG 6 - 17/11/2026
 **Asked for:** First task in role-tasks.md (Thế Vinh): review whether the stack decisions in `AGENTS.md` fit the project and whether `AGENTS.md` has problems against the Seminar requirements.
 

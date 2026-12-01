@@ -2,6 +2,12 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-01]
+* **T10 completed:** Verified the stack and DBOS recovery against official sources and SDK 5.5.0 on branch `docs/fact-check`. Prepared the report text and references in [docs/fact-check.md](../../docs/fact-check.md) and recorded the handoff in [the session context](../contexts/context-01-12-26.md).
+* **Follow-up:** Rechecked the remaining tasks. T10 can start now. T07 and the T14 demo depend on the measurement command.
+* **Tasks Completed today:** Reviewed the current checkout with Codex to explain the experiment and project status. Verified that the Baseline completes all 10 steps on Node.js 24.18.0 with 750 mock tokens. Confirmed that T04–T06 and the measurement artifacts are still pending in this checkout.
+* **Verification scope:** The prior DBOS recovery test was reviewed from the project logs. This session ran the Baseline only.
+
 ## [2026-11-17]
 * **Tasks Completed today:**
   * [T03] Wrapped the 10-step baseline agent as a DBOS durable workflow in `src/change/agent.js` and `src/change/run.js` (branch `feat/durable`).
