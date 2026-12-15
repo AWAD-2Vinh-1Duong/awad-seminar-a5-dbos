@@ -26,3 +26,10 @@ Every finished run reported 750 tokens. Timings from this check are not metrics.
 2. `summary.totalExecutionTimeMs` after a restart covers only the second process, not the time lost before the kill. Use normal runs (`killAt = null`) for the overhead metric.
 3. The durable runner reads `DBOS_SYSTEM_DATABASE_URL`; `runChaos` passes the environment through, so a different Postgres port works without code changes.
 4. Write `logs` into `results/` with relative paths only (AGENTS.md section 4).
+
+## Update: T05, measure command (branch `feat/measure`, based on `test/chaos`)
+
+- `npm run measure` = `node src/scripts/measure.js`. Steps: `npm run db:reset` unless `DBOS_SYSTEM_DATABASE_URL` is set; then 5 rounds; in each round, for scenario in [no crash, kill 3, kill 6, kill 7], run baseline then durable via `runChaos()`. 40 runs, about 8 minutes.
+- Output: a new folder `results/<ISO timestamp with - instead of : and .>/` with `meta.json` and `run_<round>.json`. Each `run_N.json` is `{ round, runs: [...] }`; each run is the full `runChaos()` result plus `round` (including raw stdout in `logs`). For a no-crash run, `summary.totalExecutionTimeMs` is the overhead input; for a kill run, `reExecutedSteps` / `reExecutedLlmCalls`.
+- First measurement committed: `results/2026-12-15T02-25-41-985Z/`. T06 should read the newest folder (sort names; ISO timestamps sort correctly).
+- The run plan (5 full rounds) replaces the 5-run list in `Feedback-and-answers.md`; see AI-LOG 12. Needs Dương's confirmation.

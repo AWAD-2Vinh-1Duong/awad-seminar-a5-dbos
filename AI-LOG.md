@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 12 - 15/12/2026
+**Asked for:** Task T05: `npm run measure` that runs the chaos test at least 5 times and writes raw logs to `results/`. Chosen with the author (Thế Vinh): 5 full rounds, each round runs both engines once with no crash and once per kill point [3, 6, 7], instead of the 5-run plan in `Feedback-and-answers.md` (2 normal runs, then one run each at Steps 3, 6, 7), because that plan gives only 2 overhead samples and 1 sample per kill point, so no spread can be reported. The new plan still contains every run of the old one.
+
+**Tools used:** Claude Code (Opus 5.5), Node.js 22.22.1, Docker (Postgres 16)
+
+**Changed:** Added `src/scripts/measure.js` and the `measure` npm script. It runs `npm run db:reset` (skipped when `DBOS_SYSTEM_DATABASE_URL` is set), then 5 rounds x 4 scenarios x 2 engines = 40 runs through `runChaos()`, and writes `meta.json` (Node, DBOS SDK, OS, CPU, kill points) and `run_1.json` ... `run_5.json` into a new folder `results/<timestamp>/`, so earlier results are never overwritten. Ran it once in full (7 min 45 s): `results/2026-12-15T02-25-41-985Z/`. All 40 runs finished; no absolute paths in the files.
+
+**Rejected:** Median/spread computation (that is T06). Deleting or overwriting older `results/` folders (AGENTS.md Tier 3). The run used a temporary Postgres on port 5455 through `DBOS_SYSTEM_DATABASE_URL` because port 5432 is taken on the author's machine, so the Docker reset path of `measure` was not exercised in this run.
+
+
 # AI-LOG 11 - 15/12/2026
 **Asked for:** Task T04: a chaos script that kills the process mid-run and counts the re-executed steps and LLM calls, following the metric definitions in `AGENTS.md` and the fixed kill points [3, 6, 7] agreed in `Feedback-and-answers.md`.
 
