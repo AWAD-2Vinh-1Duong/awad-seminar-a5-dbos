@@ -1,10 +1,12 @@
 // T05: `npm run measure`. Runs ROUNDS rounds; each round runs both engines once
 // with no crash (overhead metric) and once per kill point (re-execution metric).
-// Raw results go to results/<timestamp>/run_<n>.json; statistics are T06.
+// Raw results go to results/<timestamp>/run_<n>.json, then analyze.js (T06)
+// prints median/spread and writes summary.json.
 import { execSync } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import os from "node:os";
 import { runChaos } from "./chaos.js";
+import { analyzeDir, printSummary } from "./analyze.js";
 
 const ROUNDS = 5;
 const KILL_POINTS = [3, 6, 7]; // fixed list agreed in tasks/logs/duong/Feedback-and-answers.md
@@ -68,3 +70,4 @@ for (let round = 1; round <= ROUNDS; round++) {
 }
 
 console.log(`\nRaw results written to ${outDir}/ (meta.json, run_1.json ... run_${ROUNDS}.json)`);
+printSummary(analyzeDir(outDir));

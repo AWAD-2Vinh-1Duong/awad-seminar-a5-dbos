@@ -12,7 +12,8 @@
     "start:baseline": "node src/baseline/run.js",
     "chaos": "node src/scripts/chaos.js",
     "test": "node --test \"src/**/*.test.js\"",
-    "measure": "node src/scripts/measure.js"
+    "measure": "node src/scripts/measure.js",
+    "analyze": "node src/scripts/analyze.js"
   },
   "keywords": [],
   "author": "",

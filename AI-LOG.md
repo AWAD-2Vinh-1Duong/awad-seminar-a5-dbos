@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 13 - 15/12/2026
+**Asked for:** Task T06: compute median and spread (min/max) of the metrics from the raw files written by `npm run measure`.
+
+**Tools used:** Claude Code (Opus 5.5), Node.js 22.22.1
+
+**Changed:** Added `src/scripts/analyze.js` (`npm run analyze [results/<timestamp>]`, default newest folder) and `src/scripts/analyze.test.js` (2 tests). It reads `run_*.json`, computes the checkpointing overhead per round as (DBOS no-crash ms - baseline no-crash ms) / 10, paired by round, plus median/min/max of no-crash time and of re-executed steps and LLM calls per engine and kill point, writes `summary.json` next to the raw files and prints a table. `measure.js` now calls it at the end, so `npm run measure` prints the metrics as AGENTS.md requires. Generated `results/2026-12-15T02-25-41-985Z/summary.json` from the T05 run: overhead median 13.3 ms/step (min 9.8, max 14.9); baseline re-executes 3/6/7 steps and 2/3/4 LLM calls at K = 3/6/7, DBOS 1/1/1 steps and 1/0/1 LLM calls, identical in all 5 rounds. The overhead median was checked by hand from the raw times.
+
+**Rejected:** No rounding of the numbers (values are kept as computed). No new measurement run; the summary is computed from the existing T05 raw files. Writing these numbers into `REPORT.md` is T11 and needs the team's OK (AGENTS.md Tier 2).
+
+
 # AI-LOG 12 - 15/12/2026
 **Asked for:** Task T05: `npm run measure` that runs the chaos test at least 5 times and writes raw logs to `results/`. Chosen with the author (Thế Vinh): 5 full rounds, each round runs both engines once with no crash and once per kill point [3, 6, 7], instead of the 5-run plan in `Feedback-and-answers.md` (2 normal runs, then one run each at Steps 3, 6, 7), because that plan gives only 2 overhead samples and 1 sample per kill point, so no spread can be reported. The new plan still contains every run of the old one.
 
