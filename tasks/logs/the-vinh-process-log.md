@@ -2,6 +2,16 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-15] (T06)
+* **Tasks Completed today:**
+  * [T06] `src/scripts/analyze.js` (`npm run analyze`, branch `feat/analyze`): median and min/max from `results/<timestamp>/run_*.json`, written to `summary.json`; `npm run measure` now prints the summary at the end. Tests: `npm test` (5 pass).
+  * Summary of `results/2026-12-15T02-25-41-985Z`: overhead 13.3 ms/step (min 9.8, max 14.9); re-executed steps baseline 3/6/7 vs DBOS 1/1/1, LLM calls 2/3/4 vs 1/0/1 at K = 3/6/7.
+* **Issues / Blockers encountered:**
+  * None. PRs #3 (T04) and #4 (T05) still wait for review; this branch is stacked on them.
+* **Next steps for tomorrow:**
+  * T11: Findings and Recommendation in `REPORT.md` (ask the team first, AGENTS.md Tier 2).
+  * [Time spent: X hours]
+
 ## [2026-12-15] (T05)
 * **Tasks Completed today:**
   * [T05] `npm run measure` (`src/scripts/measure.js`, branch `feat/measure`): db reset, 5 rounds x (no crash + kill at Steps 3, 6, 7) x 2 engines = 40 runs, raw results in `results/<timestamp>/` (`meta.json`, `run_1.json` ... `run_5.json`).

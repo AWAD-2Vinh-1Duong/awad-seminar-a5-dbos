@@ -25,7 +25,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 
 * [x] **[T04]** Viết script đánh sập tiến trình ngẫu nhiên (Chaos test).
 * [x] **[T05]** Viết lệnh tự động hóa `measure` chạy 5 lần và xuất log kết quả thô.
-* [ ] **[T06]** Viết script tính toán các chỉ số thống kê (trung vị, độ phân tán) từ log thô.
+* [x] **[T06]** Viết script tính toán các chỉ số thống kê (trung vị, độ phân tán) từ log thô.
 * [ ] **[T11]** Viết phần kết quả (Findings) và khuyến nghị (Recommendation) vào `REPORT.md`.
 * [ ] **[T15]** Trình bày các con số đo lường ở phần kết video.
 * [ ] **[T16]** Xử lý việc upload video và đăng bài lên Facebook.

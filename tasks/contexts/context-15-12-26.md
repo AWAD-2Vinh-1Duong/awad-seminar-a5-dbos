@@ -33,3 +33,12 @@ Every finished run reported 750 tokens. Timings from this check are not metrics.
 - Output: a new folder `results/<ISO timestamp with - instead of : and .>/` with `meta.json` and `run_<round>.json`. Each `run_N.json` is `{ round, runs: [...] }`; each run is the full `runChaos()` result plus `round` (including raw stdout in `logs`). For a no-crash run, `summary.totalExecutionTimeMs` is the overhead input; for a kill run, `reExecutedSteps` / `reExecutedLlmCalls`.
 - First measurement committed: `results/2026-12-15T02-25-41-985Z/`. T06 should read the newest folder (sort names; ISO timestamps sort correctly).
 - The run plan (5 full rounds) replaces the 5-run list in `Feedback-and-answers.md`; see AI-LOG 12. Needs Dương's confirmation.
+
+## Update: T06, statistics (branch `feat/analyze`, based on `feat/measure`)
+
+- `npm run analyze [results/<timestamp>]` (default: newest folder) writes `summary.json` beside the raw files and prints a table. `npm run measure` calls it automatically at the end.
+- `summary.json` keys: `checkpointOverheadMsPerStep` (per-round (DBOS - baseline no-crash ms) / 10, paired by round), `totalTimeNoCrashMs.{baseline,durable}`, `reExecution.{baseline,durable}.<K>.{steps,llmCalls}`. Each stat is `{median, min, max, n, values}`.
+- Numbers for T11 (from `results/2026-12-15T02-25-41-985Z/summary.json`, do not retype by hand without checking that file):
+  - Overhead: median 13.3 ms/step, min 9.8, max 14.9 (n = 5).
+  - No-crash total: baseline median 9028 ms (9027-9029), DBOS median 9162 ms (9125-9178).
+  - Re-executed at K = 3/6/7: baseline steps 3/6/7, LLM calls 2/3/4; DBOS steps 1/1/1, LLM calls 1/0/1. min = max in every case.

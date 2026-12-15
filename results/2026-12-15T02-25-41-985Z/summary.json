@@ -1,0 +1,219 @@
+{
+  "source": "results/2026-12-15T02-25-41-985Z",
+  "rounds": 5,
+  "checkpointOverheadMsPerStep": {
+    "median": 13.3,
+    "min": 9.8,
+    "max": 14.9,
+    "n": 5,
+    "values": [
+      9.8,
+      13.3,
+      14.9,
+      14.6,
+      13.3
+    ]
+  },
+  "totalTimeNoCrashMs": {
+    "baseline": {
+      "median": 9028,
+      "min": 9027,
+      "max": 9029,
+      "n": 5,
+      "values": [
+        9027,
+        9029,
+        9029,
+        9028,
+        9028
+      ]
+    },
+    "durable": {
+      "median": 9162,
+      "min": 9125,
+      "max": 9178,
+      "n": 5,
+      "values": [
+        9125,
+        9162,
+        9178,
+        9174,
+        9161
+      ]
+    }
+  },
+  "reExecution": {
+    "baseline": {
+      "3": {
+        "steps": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5,
+          "values": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "llmCalls": {
+          "median": 2,
+          "min": 2,
+          "max": 2,
+          "n": 5,
+          "values": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "6": {
+        "steps": {
+          "median": 6,
+          "min": 6,
+          "max": 6,
+          "n": 5,
+          "values": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "llmCalls": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "n": 5,
+          "values": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      "7": {
+        "steps": {
+          "median": 7,
+          "min": 7,
+          "max": 7,
+          "n": 5,
+          "values": [
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "llmCalls": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "n": 5,
+          "values": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "durable": {
+      "3": {
+        "steps": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "llmCalls": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "6": {
+        "steps": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "llmCalls": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "7": {
+        "steps": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "llmCalls": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5,
+          "values": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  }
+}
