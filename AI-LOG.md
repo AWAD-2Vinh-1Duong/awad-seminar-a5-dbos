@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 11 - 15/12/2026
+**Asked for:** Task T04: a chaos script that kills the process mid-run and counts the re-executed steps and LLM calls, following the metric definitions in `AGENTS.md` and the fixed kill points [3, 6, 7] agreed in `Feedback-and-answers.md`.
+
+**Tools used:** Claude Code (Opus 5.5), Node.js 22.22.1, Docker (Postgres 16)
+
+**Changed:** Added `src/scripts/chaos.js` (spawns `src/baseline/run.js` or `src/change/run.js`, SIGKILLs it on the stdout line `Starting Step K`, restarts it with the same workflow ID, and returns the steps started before/after plus re-executed steps and LLM calls; `killAt = null` is a normal run). Added `src/scripts/chaos.test.js` (3 unit tests for the counting) and the npm scripts `chaos` and `test`. Checked by running both engines at K = 3, 6, 7 and once without a crash: baseline re-executed K steps (2, 3, 4 LLM calls), DBOS re-executed 1 step (1, 0, 1 LLM calls), 750 tokens in every finished run.
+
+**Rejected:** No change to the workflow logic, mocks or delays in `src/baseline` or `src/change`. Writing to `results/`, repeating 5 times and computing median/spread were left out on purpose: those are T05 and T06. Timing numbers from these manual checks are not metrics and must not go in the report. Port 5432 was taken on the author's machine, so the check used a temporary Postgres on port 5455 via `DBOS_SYSTEM_DATABASE_URL`; the repository files were not changed for that.
+
+
 # AI-LOG 10 - 01/12/2026
 **Asked for:** “ok đẩy lên nhánh main giúp tôi”
 
