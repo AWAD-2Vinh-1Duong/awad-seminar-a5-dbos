@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 14 - 15/12/2026
+**Asked for:** Task T11: write the Findings and Recommendation part of `REPORT.md` from the T06 summary, including measurement limits and when not to use durable execution. Go-ahead given by Thế Vinh in chat; Dương still reviews it in the PR (AGENTS.md Tier 2).
+
+**Tools used:** Claude Code (Opus 5.5), Node.js 22.22.1
+
+**Changed:** `REPORT.md`: added `## Findings` (setup, re-execution table, overhead table, break-even estimate), `## Limitations` and `## Recommendation`, below a placeholder comment for Dương's T09 sections. Every number was copied from `results/2026-12-15T02-25-41-985Z/summary.json` and `meta.json`; the claim that DBOS restarts print only Steps K..10 was checked against all 15 durable kill runs in `run_1.json` ... `run_5.json`. The break-even rates (7.4% / 2.6% / 2.5%) are derived as 133 ms (10 x median overhead) divided by the mock latency of Steps 1..K-1, and are labelled as an estimate in the report.
+
+**Rejected:** Reporting the time of the restarted DBOS run as a recovery-time metric: it is not a defined metric and is timed only around `startWorkflow` in the second process. Writing T09 sections (Dương's task). No rounding beyond what `summary.json` already holds.
+
+
 # AI-LOG 13 - 15/12/2026
 **Asked for:** Task T06: compute median and spread (min/max) of the metrics from the raw files written by `npm run measure`.
 

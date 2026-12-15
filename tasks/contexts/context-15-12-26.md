@@ -42,3 +42,9 @@ Every finished run reported 750 tokens. Timings from this check are not metrics.
   - Overhead: median 13.3 ms/step, min 9.8, max 14.9 (n = 5).
   - No-crash total: baseline median 9028 ms (9027-9029), DBOS median 9162 ms (9125-9178).
   - Re-executed at K = 3/6/7: baseline steps 3/6/7, LLM calls 2/3/4; DBOS steps 1/1/1, LLM calls 1/0/1. min = max in every case.
+
+## Update: T11, Findings and Recommendation (branch `docs/report-findings`)
+
+- `REPORT.md` now has `## Findings`, `## Limitations`, `## Recommendation`. A comment at the top marks where Dương's T09 sections go (above Findings).
+- Break-even estimate: 133 ms per run (10 x 13.3) vs the mock latency saved per crash (Steps 1..K-1: 1800 / 5100 / 5400 ms at K = 3 / 6 / 7) gives 7.4% / 2.6% / 2.5% crash rate. Derived, not measured.
+- Not reported on purpose: time of the restarted DBOS run (not a defined metric).
