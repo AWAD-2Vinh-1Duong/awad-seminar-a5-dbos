@@ -23,7 +23,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 
 **👤 Thế Vinh (Chaos Testing & Đo lường số liệu)**
 
-* [ ] **[T04]** Viết script đánh sập tiến trình ngẫu nhiên (Chaos test).
+* [x] **[T04]** Viết script đánh sập tiến trình ngẫu nhiên (Chaos test).
 * [ ] **[T05]** Viết lệnh tự động hóa `measure` chạy 5 lần và xuất log kết quả thô.
 * [ ] **[T06]** Viết script tính toán các chỉ số thống kê (trung vị, độ phân tán) từ log thô.
 * [ ] **[T11]** Viết phần kết quả (Findings) và khuyến nghị (Recommendation) vào `REPORT.md`.

@@ -9,7 +9,9 @@
     "db:up": "docker compose up -d --wait postgres",
     "db:down": "docker compose down -v",
     "db:reset": "docker compose down -v && docker compose up -d --wait postgres",
-    "start:baseline": "node src/baseline/run.js"
+    "start:baseline": "node src/baseline/run.js",
+    "chaos": "node src/scripts/chaos.js",
+    "test": "node --test \"src/**/*.test.js\""
   },
   "keywords": [],
   "author": "",

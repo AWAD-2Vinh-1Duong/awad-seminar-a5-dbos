@@ -11,7 +11,7 @@
 * [x] **[T03]** Tích hợp DBOS (Change): Chuyển workflow sang chạy trên framework DBOS, thiết lập cấu hình cơ sở dữ liệu local (như SQLite hoặc Docker Postgres).
 
 
-* [ ] **[T04]** Viết script Chaos: Chèn đoạn mã chủ động giết (`kill`) tiến trình một cách ngẫu nhiên khi nó đang chạy giữa chừng.
+* [x] **[T04]** Viết script Chaos: Chèn đoạn mã chủ động giết (`kill`) tiến trình một cách ngẫu nhiên khi nó đang chạy giữa chừng.
 
 
 
