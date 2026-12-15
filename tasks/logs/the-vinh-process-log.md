@@ -2,6 +2,19 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-15] (T05)
+* **Tasks Completed today:**
+  * [T05] `npm run measure` (`src/scripts/measure.js`, branch `feat/measure`): db reset, 5 rounds x (no crash + kill at Steps 3, 6, 7) x 2 engines = 40 runs, raw results in `results/<timestamp>/` (`meta.json`, `run_1.json` ... `run_5.json`).
+  * First full measurement: `results/2026-12-15T02-25-41-985Z/` (7 min 45 s, all 40 runs finished).
+  * Changed the run plan from Dương's 5-run list to 5 full rounds (agreed by me, recorded in AI-LOG 12): the old plan gave only 2 overhead samples and 1 sample per kill point.
+* **Issues / Blockers encountered:**
+  * Port 5432 taken on my machine: ran with `DBOS_SYSTEM_DATABASE_URL` pointing to a temporary Postgres on port 5455, so the `db:reset` path of `measure` still needs one run on a machine where 5432 is free.
+  * Dương should confirm the new run plan.
+* **Next steps for tomorrow:**
+  * T06: script that reads the latest `results/<timestamp>/` and prints median and min/max for overhead (ms/step), re-executed steps and LLM calls.
+  * Tell Quang Vinh that `npm run measure` exists (unblocks T07 README).
+  * [Time spent: X hours]
+
 ## [2026-12-15]
 * **Tasks Completed today:**
   * [T04] Chaos script `src/scripts/chaos.js` on branch `test/chaos`. `npm run chaos -- <baseline|durable> [K]` kills the engine at `Starting Step K` with SIGKILL, restarts it (same workflow ID for DBOS) and prints re-executed steps and LLM calls. Without K it does a normal run.

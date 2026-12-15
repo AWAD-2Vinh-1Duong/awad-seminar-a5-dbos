@@ -1,0 +1,559 @@
+{
+  "round": 2,
+  "runs": [
+    {
+      "round": 2,
+      "engine": "baseline",
+      "killAt": null,
+      "workflowID": "chaos-baseline-k0-1797301635578",
+      "stepsRun": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "summary": {
+        "totalExecutionTimeMs": 9029,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "run": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"totalExecutionTimeMs\":9029,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "durable",
+      "killAt": null,
+      "workflowID": "chaos-durable-k0-1797301644692",
+      "stepsRun": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "summary": {
+        "workflowID": "chaos-durable-k0-1797301644692",
+        "totalExecutionTimeMs": 9162,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "run": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "No workflows to recover from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k0-1797301644692",
+          "Listening to 0 queues:",
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"workflowID\":\"chaos-durable-k0-1797301644692\",\"totalExecutionTimeMs\":9162,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "baseline",
+      "killAt": 3,
+      "workflowID": "chaos-baseline-k3-1797301654230",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3
+      ],
+      "stepsAfterRestart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        1,
+        2,
+        3
+      ],
+      "reExecutedSteps": 3,
+      "reExecutedLlmCalls": 2,
+      "summary": {
+        "totalExecutionTimeMs": 9026,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1"
+        ],
+        "afterRestart": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"totalExecutionTimeMs\":9026,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "durable",
+      "killAt": 3,
+      "workflowID": "chaos-durable-k3-1797301665250",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3
+      ],
+      "stepsAfterRestart": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        3
+      ],
+      "reExecutedSteps": 1,
+      "reExecutedLlmCalls": 1,
+      "summary": {
+        "workflowID": "chaos-durable-k3-1797301665250",
+        "totalExecutionTimeMs": 9032,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "No workflows to recover from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k3-1797301665250",
+          "Listening to 0 queues:",
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1"
+        ],
+        "afterRestart": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "Recovering 1 workflows from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k3-1797301665250",
+          "Listening to 0 queues:",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"workflowID\":\"chaos-durable-k3-1797301665250\",\"totalExecutionTimeMs\":9032,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "baseline",
+      "killAt": 6,
+      "workflowID": "chaos-baseline-k6-1797301676858",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stepsAfterRestart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reExecutedSteps": 6,
+      "reExecutedLlmCalls": 3,
+      "summary": {
+        "totalExecutionTimeMs": 9024,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB"
+        ],
+        "afterRestart": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"totalExecutionTimeMs\":9024,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "durable",
+      "killAt": 6,
+      "workflowID": "chaos-durable-k6-1797301691184",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stepsAfterRestart": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        6
+      ],
+      "reExecutedSteps": 1,
+      "reExecutedLlmCalls": 0,
+      "summary": {
+        "workflowID": "chaos-durable-k6-1797301691184",
+        "totalExecutionTimeMs": 5028,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "No workflows to recover from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k6-1797301691184",
+          "Listening to 0 queues:",
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB"
+        ],
+        "afterRestart": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "Recovering 1 workflows from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k6-1797301691184",
+          "Listening to 0 queues:",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"workflowID\":\"chaos-durable-k6-1797301691184\",\"totalExecutionTimeMs\":5028,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "baseline",
+      "killAt": 7,
+      "workflowID": "chaos-baseline-k7-1797301702136",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stepsAfterRestart": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reExecutedSteps": 7,
+      "reExecutedLlmCalls": 4,
+      "summary": {
+        "totalExecutionTimeMs": 9026,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3"
+        ],
+        "afterRestart": [
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"totalExecutionTimeMs\":9026,\"totalTokensUsed\":750}"
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "engine": "durable",
+      "killAt": 7,
+      "workflowID": "chaos-durable-k7-1797301716753",
+      "stepsBeforeKill": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "stepsAfterRestart": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "reExecutedStepNumbers": [
+        7
+      ],
+      "reExecutedSteps": 1,
+      "reExecutedLlmCalls": 1,
+      "summary": {
+        "workflowID": "chaos-durable-k7-1797301716753",
+        "totalExecutionTimeMs": 5037,
+        "totalTokensUsed": 750
+      },
+      "logs": {
+        "beforeKill": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "No workflows to recover from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k7-1797301716753",
+          "Listening to 0 queues:",
+          "Starting Step 1: Analyze request and create an execution plan",
+          "Completed Step 1",
+          "Starting Step 2: Fetch feedback chunk 1 from DB",
+          "Completed Step 2",
+          "Starting Step 3: Summarize chunk 1",
+          "Completed Step 3",
+          "Starting Step 4: Fetch feedback chunk 2 from DB",
+          "Completed Step 4",
+          "Starting Step 5: Summarize chunk 2",
+          "Completed Step 5",
+          "Starting Step 6: Fetch feedback chunk 3 from DB",
+          "Completed Step 6",
+          "Starting Step 7: Summarize chunk 3"
+        ],
+        "afterRestart": [
+          "Initializing DBOS (v5.5.0)",
+          "System Database URL: postgresql://postgres:***@localhost:5455/awad_a5_dbos_sys",
+          "Executor ID: local",
+          "Application version: 1.0.0",
+          "Recovering 1 workflows from application version 1.0.0",
+          "DBOS launched!",
+          "Durable workflow ID: chaos-durable-k7-1797301716753",
+          "Listening to 0 queues:",
+          "Starting Step 7: Summarize chunk 3",
+          "Completed Step 7",
+          "Starting Step 8: Fetch user configuration/preferences",
+          "Completed Step 8",
+          "Starting Step 9: Synthesize the final comprehensive report",
+          "Completed Step 9",
+          "Starting Step 10: Save the final report to the database",
+          "Completed Step 10",
+          "{\"workflowID\":\"chaos-durable-k7-1797301716753\",\"totalExecutionTimeMs\":5037,\"totalTokensUsed\":750}"
+        ]
+      }
+    }
+  ]
+}

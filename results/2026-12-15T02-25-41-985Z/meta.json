@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-15T02:25:41.985Z",
+  "rounds": 5,
+  "killPoints": [
+    3,
+    6,
+    7
+  ],
+  "engines": [
+    "baseline",
+    "durable"
+  ],
+  "node": "v22.22.1",
+  "dbosSdk": "5.5.0",
+  "platform": "linux 7.0.0-44-generic x64",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "cpuCount": 12
+}

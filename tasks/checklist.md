@@ -17,7 +17,7 @@
 
 **Giai đoạn 2: Đo lường & Ghi nhận kết quả (Measurement)**
 
-* [ ] **[T05]** Cấu hình lệnh `npm run measure`: Tự động chạy kịch bản ít nhất 5 lần và ghi toàn bộ kết quả thô vào thư mục `results/`.
+* [x] **[T05]** Cấu hình lệnh `npm run measure`: Tự động chạy kịch bản ít nhất 5 lần và ghi toàn bộ kết quả thô vào thư mục `results/`.
 
 
 * [ ] **[T06]** Viết script phân tích số liệu: Trích xuất độ trễ (overhead ms/step), đếm số bước/số lần gọi LLM phải chạy lại, và tính toán số liệu Trung vị (median) cùng Độ phân tán (spread).
