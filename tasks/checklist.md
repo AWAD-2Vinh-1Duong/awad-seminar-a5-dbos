@@ -38,7 +38,7 @@
 * [x] **[T10]** Kiểm chứng phiên bản, API và ngày phát hành. [Kết quả, trích dẫn và đoạn văn để tích hợp vào báo cáo](../docs/fact-check.md).
 
 
-* [ ] **[T11]** Viết phần "Findings and recommendation" trong `REPORT.md`: Báo cáo số liệu, giới hạn đo lường, và khuyến nghị khi nào không nên dùng hệ thống lưu trạng thái.
+* [x] **[T11]** Viết phần "Findings and recommendation" trong `REPORT.md`: Báo cáo số liệu, giới hạn đo lường, và khuyến nghị khi nào không nên dùng hệ thống lưu trạng thái.
 
 
 
