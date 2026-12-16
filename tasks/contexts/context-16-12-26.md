@@ -9,3 +9,7 @@ Read `context-15-12-26.md` for the measurement and T11 handoff.
 - Description checked against source, recorded metadata and official DBOS Steps/Workflows docs; no runtime tests, code changes or new measurements.
 - T09 marked complete in `tasks/checklist.md` and `tasks/role-tasks.md`; AI log and Dương's process log updated.
 - Remaining: T07 README, presentation/submission tasks. Verify report pagination against the three-page limit at export. Earlier open items (confirmation of expanded measurement plan and testing default database-reset path) remain unresolved by this documentation task.
+
+## T12 preparation
+
+- Drafted `slides/slides-scripts.md` (10 slides, 7:10). Dương owns Slides 01–03, Quang Vinh 04–06, and Thế Vinh 07–10. Demo and visual assets are marked with placeholders. T12 remains open for design and PDF export.

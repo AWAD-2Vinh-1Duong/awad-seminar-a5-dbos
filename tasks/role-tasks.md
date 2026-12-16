@@ -8,7 +8,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 * [x] **[T02]** Viết mã nguồn cho hệ thống cơ sở (Baseline Agent) bằng Node.js thuần.
 * [x] **[T08]** Chịu trách nhiệm ghi chép và rà soát file `AI-LOG.md` hàng ngày.
 * [x] **[T09]** Viết phần dẫn nhập và mô tả cơ chế thực thi của hệ thống trong `REPORT.md`.
-* [ ] **[T13]** Thuyết trình phần mở đầu trong video báo cáo.
+* [ ] **[T13]** Vừa chiếu slide 01–03 trong PDF chung vừa quay phần mở đầu, câu hỏi nghiên cứu và workflow.
 * [ ] **Nhiệm vụ hàng ngày:** Điền nhật ký công việc vào `tasks/logs/duong-process-log.md`.
 * *(Cùng nhóm thực hiện: T12, T17, T18).*
 
@@ -17,7 +17,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 * [x] **[T03]** Tích hợp DBOS để biến kịch bản Agent thành Durable Workflow và chuẩn hóa môi trường local.
 * [ ] **[T07]** Viết tài liệu `README.md` đảm bảo 100% tái tạo lại được kết quả (reproducible).
 * [x] **[T10]** Rà soát fact-check và trích dẫn các công cụ sử dụng. Xem [tài liệu bàn giao cho báo cáo](../docs/fact-check.md).
-* [ ] **[T14]** Thực hiện demo trực tiếp trong video thuyết trình.
+* [ ] **[T14]** Vừa chiếu slide 04–06 trong PDF chung vừa quay phần giải thích checkpoint, cách đo và demo Baseline/DBOS.
 * **Nhiệm vụ hàng ngày:** Điền nhật ký công việc vào `tasks/logs/quang-vinh-process-log.md`.
 * *(Cùng nhóm thực hiện: T12, T17, T18).*
 
@@ -27,7 +27,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 * [x] **[T05]** Viết lệnh tự động hóa `measure` chạy 5 lần và xuất log kết quả thô.
 * [x] **[T06]** Viết script tính toán các chỉ số thống kê (trung vị, độ phân tán) từ log thô.
 * [x] **[T11]** Viết phần kết quả (Findings) và khuyến nghị (Recommendation) vào `REPORT.md`.
-* [ ] **[T15]** Trình bày các con số đo lường ở phần kết video.
+* [ ] **[T15]** Vừa chiếu slide 07–10 trong PDF chung vừa quay phần kết quả, khuyến nghị và kết luận.
 * [ ] **[T16]** Xử lý việc upload video và đăng bài lên Facebook.
 * **Nhiệm vụ hàng ngày:** Điền nhật ký công việc vào `tasks/logs/the-vinh-process-log.md`.
 * *(Cùng nhóm thực hiện: T12, T17, T18).*
@@ -54,6 +54,18 @@ Trong giai đoạn này, các bạn có thể làm song song, nhưng ghép lại
 * **[T09] (Dương - Mở đầu REPORT)**: Có thể viết ngay sau khi xong [T02].
 * **[T10] (Quang Vinh - Fact-check)**: Có thể làm ngay sau khi xong [T03].
 * **[T09], [T10], [T11]** -> **Block [T12] (Cả nhóm - Làm Slide).** Slide là bản tóm tắt của Báo cáo, nên Báo cáo phải có đủ dàn ý và số liệu cuối cùng (từ T11) mới làm được Slide.
+
+### Quy trình thiết kế slide và quay video (T12–T15)
+
+1. **Hoàn thiện kịch bản — cả nhóm.** Dương rà slide 01–03, Quang Vinh rà slide 04–06 và Thế Vinh rà slide 07–10 trong [slides-scripts.md](../slides/slides-scripts.md). Mỗi người bổ sung thông tin, số liệu, ảnh hoặc sơ đồ còn thiếu trong phần mình phụ trách, nếu có.
+2. **Thiết kế và xuất deck — Quang Vinh (T12).** Dùng Claude Code với kịch bản đã hoàn thiện làm đầu vào. Yêu cầu Claude Code đọc và sử dụng [SKILL.md của md-slides](../slides/slide-making_skills/md-slides/.claude/skills/md-slides/SKILL.md) khi thiết kế. Tải xuống và lưu hai bản vào thư mục `slides/`: `slides.md` là bản Markdown dùng để chỉnh sửa và `slides.pdf` là bản trình chiếu đã dàn trang. Gửi cùng một bản PDF cho cả nhóm để quay.
+3. **Quay video — mỗi người quay phần được giao.** Mở bản `slides/slides.pdf` do Quang Vinh xuất, quay màn hình đang chiếu đúng dải slide và thuyết trình theo kịch bản.
+
+| Task | Người quay | Slide | Nội dung |
+|---|---|---|---|
+| T13 | Dương | 01–03 | Mở đầu, câu hỏi nghiên cứu và workflow |
+| T14 | Quang Vinh | 04–06 | Checkpoint, phương pháp đo và demo Baseline/DBOS |
+| T15 | Thế Vinh | 07–10 | Kết quả, overhead, khuyến nghị và kết luận |
 
 **Giai đoạn 4: Quay Video & Nộp bài**
 
