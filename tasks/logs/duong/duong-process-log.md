@@ -2,6 +2,11 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-16] - T09
+* **Tasks Completed today:** Added Introduction, System and execution mechanism, and Measurement method to `REPORT.md`, with the repository link on the first line. Explained the shared mock workflow, baseline restart, DBOS checkpoint replay, interrupted-step repetition, and measurement definitions. Marked T09 complete in both task lists.
+* **Verification:** Checked against workflow/runner/measurement source, recorded metadata and official DBOS documentation. Existing T11 sections retained verbatim; no runtime tests or new measurements.
+* **Next steps:** Complete T07 README and prepare presentation materials. Review final report pagination against the three-page limit when exporting.
+
 ## [2026-11-17] - Session Context
 * **Tasks Completed today:**
   * Created `context-16-11-26.md` to document project constraints, Task 02 status, and handoff steps for future AI agents.

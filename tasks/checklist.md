@@ -32,7 +32,7 @@
 * [x] **[T08]** Thiết lập và duy trì `AI-LOG.md`: Ghi chép chi tiết các prompt, lỗi sai của AI và cách khắc phục trong suốt dự án.
 
 
-* [ ] **[T09]** Viết nội dung cốt lõi của `REPORT.md`: Câu hỏi nghiên cứu, mô tả môi trường (setup), định nghĩa Baseline/Change, và giải thích bản chất của lãng phí khi tiến trình sập.
+* [x] **[T09]** Viết nội dung cốt lõi của `REPORT.md`: Câu hỏi nghiên cứu, mô tả môi trường (setup), định nghĩa Baseline/Change, và giải thích bản chất của lãng phí khi tiến trình sập.
 
 
 * [x] **[T10]** Kiểm chứng phiên bản, API và ngày phát hành. [Kết quả, trích dẫn và đoạn văn để tích hợp vào báo cáo](../docs/fact-check.md).

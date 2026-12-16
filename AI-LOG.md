@@ -1,5 +1,14 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 16 - 16/12/2026
+**Asked for:** “Bạn hãy giúp tôi viết phàn dẫn nhập và mô tả cơ chế thực thi của hệ thống trong REPORT.md nhé” (T09).
+
+**Tools used:** Codex, local source and measurement-artifact reads, official DBOS documentation.
+
+**Completed:** Added the repository link, Introduction, System and execution mechanism, and Measurement method before the existing Findings. Documented the ten mock steps, baseline memory loss, DBOS output replay and state reconstruction, workflow identity, interrupted-step repetition, metric definitions and timing scope. Kept English consistent with the existing report. Marked T09 complete in both task lists and updated Dương's process log and today's context.
+
+**Validation:** Compared the description with both workflow implementations, runners, chaos/measurement/analysis scripts and recorded metadata. Existing Findings, Limitations and Recommendation retained verbatim; no code, mock parameters or raw results changed. No runtime tests needed for this documentation task. User explicitly authorized the REPORT.md edit (AGENTS.md Tier 2).
+
 # AI-LOG 14 - 15/12/2026
 **Asked for:** Task T11: write the Findings and Recommendation part of `REPORT.md` from the T06 summary, including measurement limits and when not to use durable execution. Go-ahead given by Thế Vinh in chat; Dương still reviews it in the PR (AGENTS.md Tier 2).
 

@@ -1,6 +1,37 @@
-# REPORT
+Repository: [AWAD-2Vinh-1Duong/awad-seminar-a5-dbos](https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos)
 
-<!-- T09 (Dương): research question, setup, baseline/change definitions and the cost of a crash go above this line. -->
+# Durable Execution for Long-Running Agents with DBOS
+
+## Introduction
+
+An agent workflow combines model calls and tool operations whose outputs become inputs to later steps. If its process crashes while progress exists only in memory, restarting the program repeats earlier work. For a workflow using paid APIs, this can mean repeated requests as well as additional latency. Persisting step results offers a way to retain progress, but adds storage and coordination overhead.
+
+This study compares a plain Node.js script (Baseline) with the same workflow executed through DBOS (Change). Our research question is: **When a ten-step agent workflow is killed mid-run, how many steps and LLM calls are re-executed with DBOS compared with a plain script that restarts from scratch, and how much checkpointing overhead does DBOS add in milliseconds per step?** All LLM and business tool operations are mocks: no provider API, API key or paid service is used. The experiment measures execution and recovery behaviour, rather than model quality or actual API expenditure.
+
+## System and execution mechanism
+
+The system uses plain JavaScript ESM on Node.js, with PostgreSQL as the DBOS system database. Both engines receive the same customer-feedback request and use identical prompts, mock functions, delays and step order. Five mock LLM steps each wait 1500 ms and return 150 simulated tokens; five mock tool steps each wait 300 ms. Reading feedback and saving a report are simulated operations, separate from the real database writes used for DBOS checkpoints.
+
+| Step | Operation | Type |
+|---|---|---|
+| 1 | Analyze the request and create a plan | LLM |
+| 2, 4, 6 | Fetch feedback chunks 1, 2 and 3, respectively | Tool |
+| 3, 5, 7 | Summarize the corresponding feedback chunk | LLM |
+| 8 | Fetch user preferences | Tool |
+| 9 | Synthesize the final report | LLM |
+| 10 | Save the final report | Tool |
+
+**Baseline.** `src/baseline/agent.js` awaits the ten operations sequentially and keeps intermediate results in a local state object. There is no persisted progress. When the process is killed, that state is lost; the restarted runner begins at Step 1.
+
+**DBOS.** `src/change/agent.js` registers the workflow with `DBOS.registerWorkflow` and wraps each mock operation in `DBOS.runStep`. DBOS persists step outcomes in PostgreSQL. During recovery, the workflow body runs again, rebuilding local state from recorded outputs without executing the corresponding completed step callbacks. An interrupted step without a recorded outcome executes again; this gives at-least-once execution for that operation. [DBOS Steps](https://docs.dbos.dev/typescript/tutorials/step-tutorial) and [Workflows](https://docs.dbos.dev/typescript/tutorials/workflow-tutorial) describe these semantics; repository-specific verification is recorded in [the T10 fact-check](docs/fact-check.md).
+
+The durable runner uses the same database, workflow ID and pinned application version (`1.0.0`) after a crash. Its `DBOS.launch()` initiates local recovery of pending workflows, and `DBOS.startWorkflow` identifies the logical run by its ID. A fresh ID is used for each independent measurement scenario. Step logs are inside the callbacks, so replaying a saved output does not print another `Starting Step N` line.
+
+## Measurement method
+
+`npm run measure` runs five rounds, each with both engines under four scenarios: no crash and a crash at K ∈ {3, 6, 7}. The chaos controller sends SIGKILL upon observing `Starting Step K`, then restarts the runner. Re-executed steps are the intersection of step numbers started before the kill and after restart; re-executed LLM calls restrict that intersection to {1, 3, 5, 7, 9}. Thus, at K = 6 the baseline repeats Steps 1–6, while DBOS repeats Step 6. Only Steps 1–5 had completed before this interruption; counting Step 6 records a repeated attempt, not a completed operation or a billed API call.
+
+For each round, checkpointing overhead is `(DBOS no-crash time − Baseline no-crash time) / 10`. Timers surround workflow execution outside the durable workflow body; process startup, database initialization and `DBOS.launch()` are excluded. This is an aggregate execution-engine overhead estimate per step, not an isolated database-write latency. Crash-run timing is not used in this calculation. Raw logs are retained and the analysis reports median and min/max across five samples per condition.
 
 ## Findings
 

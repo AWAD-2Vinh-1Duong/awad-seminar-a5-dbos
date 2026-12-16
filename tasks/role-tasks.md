@@ -7,7 +7,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 * [x] **[T01]** Khởi tạo repository, cấu trúc file ban đầu và phân quyền.
 * [x] **[T02]** Viết mã nguồn cho hệ thống cơ sở (Baseline Agent) bằng Node.js thuần.
 * [x] **[T08]** Chịu trách nhiệm ghi chép và rà soát file `AI-LOG.md` hàng ngày.
-* [ ] **[T09]** Viết phần dẫn nhập và mô tả cơ chế thực thi của hệ thống trong `REPORT.md`.
+* [x] **[T09]** Viết phần dẫn nhập và mô tả cơ chế thực thi của hệ thống trong `REPORT.md`.
 * [ ] **[T13]** Thuyết trình phần mở đầu trong video báo cáo.
 * [ ] **Nhiệm vụ hàng ngày:** Điền nhật ký công việc vào `tasks/logs/duong-process-log.md`.
 * *(Cùng nhóm thực hiện: T12, T17, T18).*
