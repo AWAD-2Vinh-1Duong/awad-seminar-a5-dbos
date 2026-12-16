@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 21 - 16/12/2026
+**Asked for:** Stage and commit the verified Slide 02 timeline update.
+
+**Scope:** Commit the timeline and related logs on `docs/slide-handoff`.
+
+# AI-LOG 20 - 16/12/2026
+**Asked for:** Fill the Slide 02 timeline placeholder with verified workflow steps.
+
+**Completed:** Added all ten step labels from the workflow source and checked both pre-crash traces for Step 6 in round 1.
+
 # AI-LOG 19 - 16/12/2026
 **Asked for:** Stage and commit the changes.
 

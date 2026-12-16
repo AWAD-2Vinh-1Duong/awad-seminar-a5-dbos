@@ -41,7 +41,12 @@ Nửa trên là timeline ngắn. Nửa dưới có ba ô chỉ số.
 
 **Asset**
 
-[PLACEHOLDER S02 — Timeline bước 1–10, đánh dấu crash lúc bắt đầu bước 6. Dương dựng bằng shape.]
+**Timeline lúc tiến trình bị dừng** — Dựng hai hàng, mỗi hàng năm ô. Nối cuối hàng 1 với đầu hàng 2 bằng mũi tên.
+
+- **Hàng 1:** ① Lập kế hoạch ✓ → ② Lấy phản hồi phần 1 ✓ → ③ Tóm tắt phần 1 ✓ → ④ Lấy phản hồi phần 2 ✓ → ⑤ Tóm tắt phần 2 ✓
+- **Hàng 2:** ⑥ Lấy phản hồi phần 3 ⚡ → ⑦ Tóm tắt phần 3 → ⑧ Lấy tùy chọn → ⑨ Tổng hợp báo cáo → ⑩ Mô phỏng lưu báo cáo
+
+Tô xanh bước 1–5 (**đã hoàn thành**), đánh dấu đỏ ngay đầu bước 6 (**SIGKILL khi log in `Starting Step 6`**) và để xám bước 7–10 (**chưa bắt đầu**). Log trước khi dừng ghi `Completed Step` cho bước 1–5 và chỉ ghi `Starting Step 6` cho bước 6 ở cả hai engine. [Mã workflow](../src/baseline/agent.js) · [Log vòng 1](../results/2026-12-15T02-25-41-985Z/run_1.json).
 
 **Lời thoại**
 
