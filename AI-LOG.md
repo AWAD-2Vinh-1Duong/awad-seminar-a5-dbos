@@ -1,5 +1,20 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 19 - 16/12/2026
+**Asked for:** Stage and commit the changes.
+
+**Scope:** Commit the slide script, T12–T15 assignments and related logs on `docs/slide-handoff`. The separate md-slides checkout and the removal of the empty PDF placeholder are outside this commit.
+
+# AI-LOG 18 - 16/12/2026
+**Asked for:** Update `tasks/role-tasks.md` with the shared script review, Quang Vinh's Claude Code and md-slides workflow, the Markdown and PDF outputs, and the T13–T15 recording assignments.
+
+**Completed:** Documented the three-step handoff and aligned the slide script's handoff checklist with it.
+
+# AI-LOG 17 - 16/12/2026
+**Asked for:** Write `slides/slides-scripts.md` with slide content, layout, visual and demo placeholders, assignments for Dương, Quang Vinh and Thế Vinh, and a 6–8 minute target within the 10 minute limit.
+
+**Completed:** Prepared a Vietnamese script for 10 slides (7:10), aligned with T13–T15. Checked benchmark numbers against `summary.json` and the Step 6 demo reference against `run_1.json`. Slide design, recording and PDF export remain part of T12.
+
 # AI-LOG 16 - 16/12/2026
 **Asked for:** “Bạn hãy giúp tôi viết phàn dẫn nhập và mô tả cơ chế thực thi của hệ thống trong REPORT.md nhé” (T09).
 

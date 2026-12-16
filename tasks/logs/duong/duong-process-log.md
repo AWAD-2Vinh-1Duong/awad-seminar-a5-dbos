@@ -2,6 +2,10 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-16] - T12 preparation
+* **Completed:** Prepared `slides/slides-scripts.md` with 10 slides (7:10), three speaker assignments, slide copy, speaker notes and asset placeholders.
+* **Bàn giao T12–T15:** Cập nhật `tasks/role-tasks.md` và kịch bản theo phân công mới. Cả nhóm bổ sung nội dung, Quang Vinh xuất Markdown và PDF, rồi từng người quay phần slide đã giao.
+
 ## [2026-12-16] - T09
 * **Tasks Completed today:** Added Introduction, System and execution mechanism, and Measurement method to `REPORT.md`, with the repository link on the first line. Explained the shared mock workflow, baseline restart, DBOS checkpoint replay, interrupted-step repetition, and measurement definitions. Marked T09 complete in both task lists.
 * **Verification:** Checked against workflow/runner/measurement source, recorded metadata and official DBOS documentation. Existing T11 sections retained verbatim; no runtime tests or new measurements.
