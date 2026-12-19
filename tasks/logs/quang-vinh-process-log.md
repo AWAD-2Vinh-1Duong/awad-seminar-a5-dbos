@@ -3,6 +3,8 @@ Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
 ## [2026-12-19]
+* **T12 deck built (branch `docs/slides`):** `slides/slides.md` (Marp, 10 slides, narration in speaker notes), `slides/slides.pdf` and a copy at the root `slides.pdf`, S04 diagram `slides/assets/s04-checkpoint-lanes.svg`, S06 filled with real logs from `run_1.json` (K = 6) and `npm run analyze` output. Re-ran `npm run chaos` baseline/durable at step 6 for the demo: same counts. See AI-LOG 23.
+* **T12 open:** team review of the PDF; T12 not ticked in `checklist.md` yet. Next: T14 recording of slides 04–06 (deadline 20/12 per Dương's plan).
 * **Sync:** Fetched the remote. There was no `dev` branch; `main` had T09, T11 and the slide script (PR #6, #7). Fast-forwarded local `main` to `f81b1e3`.
 * **T07 pushed:** Created branch `dev` from the updated `main`, moved the T07 work onto it, renumbered my AI-LOG entry from 14 to 22 (14 already existed on `main`) and pushed `dev`. `main` was not changed.
 * **Next:** test `npm run measure` with the default `db:reset` on a free port 5432; T12 (slides from `slides/slides-scripts.md`) and T14 (slides 04-06 and demo).

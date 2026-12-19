@@ -12,3 +12,10 @@
 ## Open issues
 - Repo visibility is PRIVATE (checked with `gh repo view`). The QR and the slide 10 link fail for viewers until it is public.
 - `slides.pdf` from Quang Vinh not in the repo as of 19/12.
+
+## Update (Quang Vinh): T12 deck (branch `docs/slides`, based on `docs/slide-assets` + `main`)
+- `slides/slides.md` is a Marp deck (10 slides, 16:9). Narration is in the speaker notes (HTML comments). `slides/slides.pdf` and the root `slides.pdf` are the same 10-page export.
+- Rebuild: `npx @marp-team/marp-cli@4.5.1 slides/slides.md --html --template bare -o slides/_preview.html`, then print it to PDF with Chrome headless (`google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=slides/slides.pdf file://<abs>/slides/_preview.html`) and delete `_preview.html`. `marp --pdf` hung on this machine. The deck uses the fonts Noto Sans and JetBrains Mono.
+- New asset `slides/assets/s04-checkpoint-lanes.svg`. S06 shows excerpts of `logs.afterRestart` (round 1, K = 6) and real `npm run analyze` output; S04/S06 placeholders in `slides-scripts.md` are filled.
+- The md-slides SKILL.md referenced in `role-tasks.md` does not exist in the repo; Marp was used instead.
+- Open: team review of the PDF, then tick T12. Repo still private (QR).

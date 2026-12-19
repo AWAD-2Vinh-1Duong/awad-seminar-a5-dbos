@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 23 - 19/12/2026
+**Asked for:** "ok tôi làm rồi á làm tiếp task tiếp theo giúp tôi": the next task of Quang Vinh, T12 (build the deck from `slides/slides-scripts.md`, save `slides/slides.md` and `slides/slides.pdf`). The md-slides `SKILL.md` named in `role-tasks.md` is not in the repo or on the machine; the author chose Marp instead, and a temporary Postgres on port 5455 for the demo data (port 5432 is taken by another project's container).
+
+**Tools used:** Claude Code (Opus 5.5), Marp CLI 4.5.1 (installed in a temporary folder, not added to `package.json`), Google Chrome headless for the PDF, Node.js 24.18.0, Docker (Postgres 16)
+
+**Changed:** Branch `docs/slides` (from `docs/slide-assets`, PR #8, merged with `main`). Added `slides/slides.md` (10 Marp slides, 16:9, the script's narration as speaker notes, Baseline dark grey / DBOS blue / crash red), `slides/slides.pdf` (10 pages) and the same PDF as `slides.pdf` at the repo root (it was a 0-byte placeholder). Added `slides/assets/s04-checkpoint-lanes.svg` (S04 diagram). S06 terminal blocks are excerpts of `logs.afterRestart` for K = 6, round 1, in `results/2026-12-15T02-25-41-985Z/run_1.json`, and the real output of `npm run analyze` on that folder (it rewrote `summary.json` with identical content). Re-ran `npm run chaos -- baseline 6` and `-- durable 6`: same counts (Baseline first step after restart 1, 6 re-executed steps, 3 LLM calls; DBOS 6, 1, 0). Filled the S04 and S06 placeholders in `slides-scripts.md` and ticked the deck handoff item. Every number on the slides was checked against `summary.json` / `meta.json`. Checked every page as an image; fixed overflow on slides 4 and 6 and the small text on slide 9.
+
+**Rejected / not verified:** No new measurement in `results/`. The 19/12 chaos re-run is not a metric and is only mentioned as a consistency check. Speaker notes are not in the PDF (Marp notes stay in `slides.md`). T12 is not ticked in `checklist.md`: the team has to review the deck first. The repo is still private, so the QR on slide 10 does not open for viewers (noted by Thế Vinh).
+
+
 # AI-LOG 22 - 15/12/2026 and 19/12/2026
 **Asked for:** Task T07: write `README.md` so that a fresh clone reproduces the measurement ("ok làm tiếp giúp tôi").
 
