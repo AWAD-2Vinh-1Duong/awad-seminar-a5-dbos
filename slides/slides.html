@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durable Execution for Long-Running Agents with DBOS</title>
+<!--
+  Seminar A5 deck, built with the frontend-slides skill (github.com/zarazhangrui/frontend-slides).
+  Style: Swiss Modern preset. Density: low / speaker-led.
+  Content source: slides/slides-scripts.md. Every number comes from
+  results/2026-12-15T02-25-41-985Z/ (summary.json, meta.json, run_1.json).
+  Narration for each slide is in the HTML comment at the top of its <section>.
+  Navigate: arrow keys, Space, Page Up/Down, mouse wheel, swipe. Press E to edit text.
+  Export PDF: bash <frontend-slides>/scripts/export-pdf.sh slides/slides.html slides/slides.pdf
+-->
+
+<!-- Fonts: Archivo (display) + Nunito (body) from the Swiss Modern preset; JetBrains Mono for real log lines. All three include the Vietnamese subset. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME)
+   Swiss Modern: pure white, pure black, one red accent.
+   Seminar convention: Baseline = dark grey, DBOS = blue, crash = red (always labelled).
+   =========================================== */
+:root {
+    --stage-bg: #e9e9e9;
+    --slide-bg: #ffffff;
+    --ink: #0a0a0a;
+    --base: #3a3a3a;          /* Baseline */
+    --dbos: #1f5eff;          /* DBOS */
+    --dbos-soft: #e8efff;
+    --red: #ff3300;           /* crash / SIGKILL */
+    --muted: #6b6b6b;
+    --rule: rgba(0, 0, 0, .07);
+
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --pad-x: 200px;           /* content starts on grid column 2 */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-normal: 0.7s;
+}
+
+/* ===========================================
+   BASE STYLES
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   VIEWPORT BASE (frontend-slides viewport-base.css, verbatim)
+   =========================================== */
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   ANIMATIONS
+   Elements with .reveal fade up when their slide becomes .visible.
+   Delay classes d1..d6 stagger them.
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide.visible .reveal { opacity: 1; transform: none; }
+.d1 { transition-delay: .08s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .32s; }
+.d4 { transition-delay: .44s; } .d5 { transition-delay: .56s; } .d6 { transition-delay: .68s; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+/* Automated export (Playwright, used by frontend-slides export-pdf.sh): no transitions, so each screenshot shows the final state. */
+html.export .reveal, html.export .slide { transition: none !important; }
+html.export .reveal { opacity: 1 !important; transform: none !important; }
+html.export .progress, html.export .edit-toggle, html.export .edit-hotzone { display: none !important; }
+
+/* ===========================================
+   SWISS GRID + SLIDE CHROME
+   Visible 160px column rules, red index bar, kicker, page number.
+   =========================================== */
+.slide { font-family: var(--font-body); color: var(--ink); }
+.grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+    background-size: 160px 100%;
+    pointer-events: none;
+}
+.bar { position: absolute; left: 160px; top: 0; width: 16px; height: 300px; background: var(--red); }
+.kicker {
+    position: absolute; left: var(--pad-x); top: 96px;
+    font-family: var(--font-display); font-weight: 800; font-size: 24px;
+    letter-spacing: .14em; text-transform: uppercase;
+}
+.kicker span { color: var(--red); margin-right: 18px; }
+.pageno {
+    position: absolute; right: 160px; bottom: 64px;
+    font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: .1em;
+}
+.foot {
+    position: absolute; left: var(--pad-x); bottom: 64px;
+    font-size: 20px; color: var(--muted);
+}
+.foot code { font-family: var(--font-mono); font-size: 18px; }
+
+/* ===========================================
+   TYPOGRAPHY
+   =========================================== */
+h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.035em; }
+h2 {
+    position: absolute; left: var(--pad-x); top: 150px; width: 1500px;
+    font-size: 88px; line-height: .98;
+}
+h2 em { font-style: normal; color: var(--red); }
+h2 .dbos { color: var(--dbos); }
+.lede { font-size: 38px; line-height: 1.35; font-weight: 600; }
+code { font-family: var(--font-mono); font-size: .86em; }
+.c-base { color: var(--base); } .c-dbos { color: var(--dbos); } .c-red { color: var(--red); }
+b { font-weight: 800; }
+
+/* ===========================================
+   STEP STRIP (10 workflow steps)
+   =========================================== */
+.strip { position: absolute; left: var(--pad-x); right: 160px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; }
+.cell {
+    height: 150px; padding: 16px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 3px solid var(--ink); position: relative;
+}
+.cell .n { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1; }
+.cell .t { font-size: 19px; line-height: 1.2; font-weight: 700; }
+.cell.done { background: var(--ink); color: #fff; }
+.cell.hit  { background: var(--red); border-color: var(--red); color: #fff; }
+.cell.todo { color: var(--muted); border-color: #c8c8c8; }
+.cell.llm  { background: var(--ink); color: #fff; }
+.cell.tool { background: #fff; }
+.tag { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ===========================================
+   LANES (slide 5: what runs after restart)
+   =========================================== */
+.lanes { position: absolute; left: var(--pad-x); right: 160px; top: 420px; }
+.lane { display: grid; grid-template-columns: 260px repeat(10, 1fr); gap: 12px; align-items: center; margin-bottom: 34px; }
+.lane .who { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.1; }
+.lane .who small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 20px; color: var(--muted); }
+.box {
+    height: 96px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; font-size: 34px;
+}
+.box.b-run { background: var(--base); color: #fff; }
+.box.b-redo { background: var(--base); color: #fff; outline: 6px solid var(--red); outline-offset: -6px; }
+.box.d-replay { background: var(--dbos-soft); color: var(--dbos); border: 3px dashed var(--dbos); }
+.box.d-run { background: var(--dbos); color: #fff; }
+.box.d-redo { background: var(--dbos); color: #fff; outline: 6px solid var(--red); outline-offset: -6px; }
+.brace { grid-column: 2 / span 6; border-top: 4px solid var(--red); padding-top: 10px; font-size: 26px; font-weight: 700; color: var(--red); }
+.brace.blue { grid-column: 2 / span 5; border-color: var(--dbos); color: var(--dbos); }
+.brace.one { grid-column: 7 / span 1; border-color: var(--red); color: var(--red); white-space: nowrap; }
+
+/* ===========================================
+   NUMBERED POINTS / CARDS / BIG NUMBERS
+   =========================================== */
+.points { position: absolute; left: var(--pad-x); top: 400px; width: 1480px; display: grid; gap: 44px; }
+.point { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; }
+.point .idx { font-family: var(--font-display); font-weight: 800; font-size: 64px; color: var(--red); }
+.point p { font-size: 38px; line-height: 1.3; font-weight: 600; }
+
+.cols { position: absolute; left: var(--pad-x); right: 160px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.col h3 { font-family: var(--font-display); font-weight: 800; font-size: 40px; margin-bottom: 22px; letter-spacing: -.02em; }
+.col p, .col li { font-size: 34px; line-height: 1.35; font-weight: 600; }
+.col ul { list-style: none; }
+.col li { padding: 14px 0; border-top: 3px solid var(--ink); }
+.col.blue h3 { color: var(--dbos); } .col.blue li { border-color: var(--dbos); }
+
+.big { font-family: var(--font-display); font-weight: 800; line-height: .85; letter-spacing: -.05em; }
+.chips { display: flex; gap: 16px; flex-wrap: wrap; }
+.chip { border: 3px solid var(--ink); padding: 14px 24px; font-family: var(--font-display); font-weight: 800; font-size: 28px; }
+.chip.red { border-color: var(--red); color: var(--red); }
+
+/* ===========================================
+   TERMINAL (slide 9: real log lines from run_1.json)
+   =========================================== */
+.term {
+    background: #111; color: #e6e6e6; padding: 28px 32px;
+    font-family: var(--font-mono); font-size: 24px; line-height: 1.55; white-space: pre;
+}
+.term .g { color: #8b8b8b; } .term .k { color: #ff6a4a; font-weight: 700; } .term .y { color: #e3c86a; }
+
+/* ===========================================
+   BARS (slide 10) and DOT CHART (slide 11)
+   =========================================== */
+.bars { position: absolute; left: var(--pad-x); right: 160px; top: 360px; display: grid; gap: 40px; }
+.krow { display: grid; grid-template-columns: 300px 1fr 240px; align-items: center; gap: 24px; }
+.krow .k { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.1; }
+.krow .k small { display: block; font-family: var(--font-body); font-size: 22px; color: var(--muted); font-weight: 700; }
+.track { display: grid; gap: 10px; }
+.bar-b, .bar-d { height: 46px; display: flex; align-items: center; padding-left: 16px; font-family: var(--font-display); font-weight: 800; font-size: 26px; color: #fff; }
+.bar-b { background: var(--base); } .bar-d { background: var(--dbos); }
+.krow .llm { font-size: 24px; line-height: 1.5; font-weight: 700; color: var(--muted); }
+.krow .llm b { color: var(--ink); }
+
+.dots { position: relative; width: 760px; height: 420px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.dots .gl { position: absolute; left: 0; right: 0; border-top: 1px solid #ddd; font-size: 18px; color: var(--muted); }
+.dots .gl span { position: absolute; left: -56px; top: -13px; }
+.dots .med { position: absolute; left: 0; right: 0; border-top: 3px dashed var(--red); }
+.dots .med span { position: absolute; left: 2%; top: -36px; font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--red); }
+.dots .pt { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--dbos); border-radius: 50%; }
+.dots .pt i { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); font-style: normal; font-family: var(--font-display); font-weight: 800; font-size: 20px; white-space: nowrap; }
+.dots .xl { position: absolute; bottom: -40px; transform: translateX(-50%); font-size: 20px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+/* ===========================================
+   TITLE SLIDE (from the chosen preview)
+   =========================================== */
+.title-slide .bar { height: 420px; }
+.title-slide .kicker { top: 120px; }
+.title-slide h1 { position: absolute; left: 200px; top: 200px; width: 1400px; font-size: 118px; line-height: .95; }
+.title-slide h1 em { font-style: normal; color: var(--red); }
+.title-slide .hook { position: absolute; left: var(--pad-x); top: 640px; width: 900px; font-size: 36px; line-height: 1.35; font-weight: 600; }
+.title-slide .meta { position: absolute; left: var(--pad-x); bottom: 96px; font-size: 24px; line-height: 1.6; color: #333; }
+.title-slide .meta b { font-family: var(--font-display); color: var(--ink); }
+.title-slide .mini { position: absolute; right: 160px; bottom: 96px; display: grid; grid-template-columns: repeat(5, 92px); gap: 8px; }
+.title-slide .mini div { height: 92px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 800; font-size: 28px; }
+.title-slide .circle { position: absolute; right: 150px; top: 110px; width: 300px; height: 300px; border: 16px solid var(--ink); border-radius: 50%; }
+.title-slide .circle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; background: var(--red); border-radius: 50%; }
+
+/* ===========================================
+   PRESENTATION CHROME (outside the stage): progress bar, edit toggle
+   =========================================== */
+.progress { position: fixed; left: 0; top: 0; height: 4px; background: var(--red); z-index: 1000; transition: width .3s; }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle {
+    position: fixed; top: 16px; left: 16px; z-index: 10001;
+    font: 700 14px var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+    padding: 10px 14px; border: 2px solid var(--ink); background: #fff; cursor: pointer;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease;
+}
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--red); color: #fff; border-color: var(--red); }
+[contenteditable="true"] { outline: 2px dashed var(--red); outline-offset: 4px; }
+@media print { .progress, .edit-hotzone, .edit-toggle { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="edit-hotzone" aria-hidden="true"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ======================= 01 · TITLE ======================= -->
+<section class="slide title-slide active" aria-label="Slide 1">
+<!--
+[Dương · script slide 01 · 0:20]
+Nhóm em khảo sát durable execution cho agent chạy nhiều bước. Bọn em chạy cùng một workflow trên Node.js thuần và trên DBOS, rồi dừng tiến trình giữa chừng để xem mỗi cách phải làm lại bao nhiêu việc.
+-->
+    <div class="grid"></div>
+    <div class="bar reveal d1"></div>
+    <div class="circle reveal d2"></div>
+    <div class="kicker reveal d1">Seminar A5 · Durable execution</div>
+    <h1 class="reveal d2">Durable Execution for Long-Running Agents <em>with DBOS</em></h1>
+    <p class="hook reveal d3">Một workflow 10 bước phục hồi thế nào sau khi tiến trình bị dừng?</p>
+    <div class="meta reveal d4"><b>Dương · Quang Vinh · Thế Vinh</b><br>Seminar A5 · CSC13114 — Advanced Web Application Development</div>
+    <div class="mini reveal d5">
+        <div style="background:var(--ink);color:#fff">01</div><div style="background:var(--ink);color:#fff">02</div><div style="background:var(--ink);color:#fff">03</div><div style="background:var(--ink);color:#fff">04</div><div style="background:var(--ink);color:#fff">05</div>
+        <div style="background:var(--red);color:#fff">06</div><div style="border:3px solid var(--ink)">07</div><div style="border:3px solid var(--ink)">08</div><div style="border:3px solid var(--ink)">09</div><div style="border:3px solid var(--ink)">10</div>
+    </div>
+</section>
+
+<!-- ======================= 02 · THE CRASH ======================= -->
+<section class="slide" aria-label="Slide 2">
+<!--
+[Dương · script slide 02, phần 1 · 0:25]
+Hãy hình dung agent đã xử lý năm bước và vừa bắt đầu bước sáu thì bị dừng. Nếu chỉ giữ kết quả trong RAM, lần chạy mới phải làm lại từ đầu.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>01</span>Vấn đề</div>
+    <h2 class="reveal d2">Sau crash, agent phải làm lại <em>bao nhiêu?</em></h2>
+    <div class="strip reveal d3" style="top:440px">
+        <div class="cell done"><span class="n">1</span><span class="t">Lập kế hoạch ✓</span></div>
+        <div class="cell done"><span class="n">2</span><span class="t">Lấy phản hồi 1 ✓</span></div>
+        <div class="cell done"><span class="n">3</span><span class="t">Tóm tắt 1 ✓</span></div>
+        <div class="cell done"><span class="n">4</span><span class="t">Lấy phản hồi 2 ✓</span></div>
+        <div class="cell done"><span class="n">5</span><span class="t">Tóm tắt 2 ✓</span></div>
+        <div class="cell hit"><span class="n">6</span><span class="t">SIGKILL</span></div>
+        <div class="cell todo"><span class="n">7</span><span class="t">Tóm tắt 3</span></div>
+        <div class="cell todo"><span class="n">8</span><span class="t">Lấy tùy chọn</span></div>
+        <div class="cell todo"><span class="n">9</span><span class="t">Tổng hợp</span></div>
+        <div class="cell todo"><span class="n">10</span><span class="t">Lưu báo cáo</span></div>
+    </div>
+    <p class="lede reveal d4" style="position:absolute;left:var(--pad-x);top:660px;width:1400px">Tiến trình bị kill khi log in <code class="c-red">Starting Step 6</code>.<br>Trạng thái chỉ nằm trong RAM → lần chạy mới mất kết quả của bước 1–5.</p>
+    <div class="pageno">02 / 13</div>
+</section>
+
+<!-- ======================= 03 · RESEARCH QUESTION ======================= -->
+<section class="slide" aria-label="Slide 3">
+<!--
+[Dương · script slide 02, phần 2 · 0:20]
+DBOS lưu kết quả của từng bước để dùng lại sau crash, nhưng việc lưu cũng thêm thời gian cho lượt chạy bình thường. Nhóm đo cả lượng công việc phải lặp lẫn overhead để thấy hai mặt của lựa chọn này.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>01</span>Câu hỏi nghiên cứu</div>
+    <h2 class="reveal d2">DBOS giảm bao nhiêu việc phải làm lại, và tốn bao nhiêu <em>ms mỗi bước?</em></h2>
+    <div class="chips reveal d3" style="position:absolute;left:var(--pad-x);top:560px">
+        <div class="chip">Bước chạy lại</div>
+        <div class="chip">Lượt gọi LLM chạy lại</div>
+        <div class="chip red">Overhead khi chạy bình thường</div>
+    </div>
+    <div class="pageno">03 / 13</div>
+</section>
+
+<!-- ======================= 04 · THE WORKFLOW ======================= -->
+<section class="slide" aria-label="Slide 4">
+<!--
+[Dương · script slide 03 · 0:45]
+Agent lập kế hoạch, đọc và tóm tắt ba phần phản hồi, lấy tùy chọn người dùng rồi tổng hợp và lưu báo cáo mô phỏng. Hai bản chạy đúng mười thao tác này với cùng độ trễ giả lập. LLM nằm ở bước lẻ và tool ở bước chẵn. Quang Vinh sẽ giải thích khác biệt ở cách hai bản lưu tiến độ.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>02</span>Workflow</div>
+    <h2 class="reveal d2">Cùng 10 bước, cùng mock, <em>hai engine</em></h2>
+    <div class="strip reveal d3" style="top:400px">
+        <div class="cell llm"><span class="n">1</span><span class="t">Lập kế hoạch<br><span class="tag">LLM</span></span></div>
+        <div class="cell tool"><span class="n">2</span><span class="t">Lấy phản hồi 1<br><span class="tag">Tool</span></span></div>
+        <div class="cell llm"><span class="n">3</span><span class="t">Tóm tắt 1<br><span class="tag">LLM</span></span></div>
+        <div class="cell tool"><span class="n">4</span><span class="t">Lấy phản hồi 2<br><span class="tag">Tool</span></span></div>
+        <div class="cell llm"><span class="n">5</span><span class="t">Tóm tắt 2<br><span class="tag">LLM</span></span></div>
+        <div class="cell tool"><span class="n">6</span><span class="t">Lấy phản hồi 3<br><span class="tag">Tool</span></span></div>
+        <div class="cell llm"><span class="n">7</span><span class="t">Tóm tắt 3<br><span class="tag">LLM</span></span></div>
+        <div class="cell tool"><span class="n">8</span><span class="t">Lấy tùy chọn<br><span class="tag">Tool</span></span></div>
+        <div class="cell llm"><span class="n">9</span><span class="t">Tổng hợp<br><span class="tag">LLM</span></span></div>
+        <div class="cell tool"><span class="n">10</span><span class="t">Lưu báo cáo<br><span class="tag">Tool</span></span></div>
+    </div>
+    <div class="chips reveal d4" style="position:absolute;left:var(--pad-x);top:630px">
+        <div class="chip" style="background:var(--ink);color:#fff">LLM mock · 1.500 ms</div>
+        <div class="chip">Tool mock · 300 ms</div>
+    </div>
+    <p class="lede reveal d5" style="position:absolute;left:var(--pad-x);top:760px">Không gọi API thật. Chi phí LLM bằng 0.</p>
+    <div class="foot">Mã nguồn: <code>src/baseline/agent.js</code> · <code>src/change/agent.js</code></div>
+    <div class="pageno">04 / 13</div>
+</section>
+
+<!-- ======================= 05 · LANES AFTER RESTART ======================= -->
+<section class="slide" aria-label="Slide 5">
+<!--
+[Quang Vinh · script slide 04, phần 1 · 0:25]
+Ở Baseline, tiến trình chết thì trạng thái trong RAM mất theo, nên lần chạy lại thực thi từ bước một. Ở Change, DBOS dùng lại kết quả của bước một đến năm từ PostgreSQL. Bước sáu chưa lưu được kết quả nên chạy lại, rồi workflow tiếp tục bước bảy đến mười.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>03</span>Sau khi khởi động lại</div>
+    <h2 class="reveal d2">DBOS dùng lại kết quả <span class="dbos">đã checkpoint</span></h2>
+    <div class="lanes">
+        <div class="lane reveal d3">
+            <div class="who c-base">Baseline<small>Node.js thuần</small></div>
+            <div class="box b-run">1</div><div class="box b-run">2</div><div class="box b-run">3</div><div class="box b-run">4</div><div class="box b-run">5</div>
+            <div class="box b-redo">6</div><div class="box b-run">7</div><div class="box b-run">8</div><div class="box b-run">9</div><div class="box b-run">10</div>
+            <div></div><div class="brace">lặp lại bước 1–6</div>
+        </div>
+        <div class="lane reveal d4">
+            <div class="who c-dbos">DBOS<small>durable workflow</small></div>
+            <div class="box d-replay">1</div><div class="box d-replay">2</div><div class="box d-replay">3</div><div class="box d-replay">4</div><div class="box d-replay">5</div>
+            <div class="box d-redo">6</div><div class="box d-run">7</div><div class="box d-run">8</div><div class="box d-run">9</div><div class="box d-run">10</div>
+            <div></div><div class="brace blue">đọc lại từ PostgreSQL, không chạy</div><div class="brace one">chạy lại</div>
+        </div>
+    </div>
+    <div class="foot">Viền đỏ: bước đang chạy lúc SIGKILL · nguồn: <code>logs.afterRestart</code>, K = 6, <code>run_1.json</code></div>
+    <div class="pageno">05 / 13</div>
+</section>
+
+<!-- ======================= 06 · MECHANISM ======================= -->
+<section class="slide" aria-label="Slide 6">
+<!--
+[Quang Vinh · script slide 04, phần 2 · 0:30]
+Ở Change, mỗi thao tác nằm trong một DBOS.runStep. Khi khởi động lại với cùng cơ sở dữ liệu, phiên bản ứng dụng và workflow ID, DBOS chạy lại thân workflow để dựng trạng thái từ đầu ra đã lưu. Callback của bước 1 đến 5 được bỏ qua. Bước 6 chưa lưu được kết quả nên callback chạy lại.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>03</span>Cơ chế</div>
+    <h2 class="reveal d2">Ba thứ giúp DBOS <span class="dbos">nhớ tiến độ</span></h2>
+    <div class="points">
+        <div class="point reveal d3"><span class="idx">01</span><p>Mỗi thao tác nằm trong <code class="c-dbos">DBOS.runStep</code>. Kết quả được lưu vào PostgreSQL.</p></div>
+        <div class="point reveal d4"><span class="idx">02</span><p>Restart với cùng <b>workflow ID</b> và application version: DBOS dựng lại trạng thái từ đầu ra đã lưu.</p></div>
+        <div class="point reveal d5"><span class="idx">03</span><p>Bước đang dở chưa có kết quả nên <span class="c-red">chạy lại</span>: at-least-once, không phải 0.</p></div>
+    </div>
+    <div class="pageno">06 / 13</div>
+</section>
+
+<!-- ======================= 07 · MEASUREMENT MATRIX ======================= -->
+<section class="slide" aria-label="Slide 7">
+<!--
+[Quang Vinh · script slide 05, phần 1 · 0:20]
+Mỗi vòng chạy đầy đủ bốn kịch bản trên cả hai engine. Script chờ dòng báo bắt đầu bước rồi gửi SIGKILL.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>04</span>Cách đo</div>
+    <div class="big reveal d2" style="position:absolute;left:184px;top:150px;font-size:420px">40</div>
+    <p class="lede reveal d3" style="position:absolute;left:var(--pad-x);top:540px;font-size:48px;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em">lượt chạy = 5 vòng × 2 engine × 4 kịch bản</p>
+    <div class="chips reveal d4" style="position:absolute;left:var(--pad-x);top:660px">
+        <div class="chip">Không crash</div>
+        <div class="chip red">SIGKILL @ Step 3</div>
+        <div class="chip red">SIGKILL @ Step 6</div>
+        <div class="chip red">SIGKILL @ Step 7</div>
+    </div>
+    <div class="foot">Node.js 22.22.1 · DBOS SDK 5.5.0 · PostgreSQL 16 (Docker) · <code>results/2026-12-15T02-25-41-985Z/meta.json</code></div>
+    <div class="pageno">07 / 13</div>
+</section>
+
+<!-- ======================= 08 · METRIC DEFINITIONS ======================= -->
+<section class="slide" aria-label="Slide 8">
+<!--
+[Quang Vinh · script slide 05, phần 2 · 0:25]
+Một bước được tính chạy lại nếu nó xuất hiện trong log bắt đầu của cả hai lần chạy, kể cả bước đang dở lúc bị kill. Để đo overhead, nhóm lấy chênh lệch thời gian workflow giữa hai lượt không crash trong cùng vòng rồi chia mười.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>04</span>Định nghĩa chỉ số</div>
+    <h2 class="reveal d2">Đếm từ log, <em>không ước lượng</em></h2>
+    <div class="cols" style="top:420px">
+        <div class="col reveal d3">
+            <h3>Chạy lại</h3>
+            <p>Bước có dòng <code>Starting Step N</code> <b>cả trước kill lẫn sau restart</b>. Chỉ lấy bước lẻ → lượt LLM chạy lại.</p>
+        </div>
+        <div class="col reveal d4">
+            <h3>Overhead</h3>
+            <p><b>(DBOS − Baseline) / 10</b> từ cặp lượt không crash trong cùng vòng. Báo cáo median và min–max của 5 vòng.</p>
+        </div>
+    </div>
+    <div class="pageno">08 / 13</div>
+</section>
+
+<!-- ======================= 09 · DEMO ======================= -->
+<section class="slide" aria-label="Slide 9">
+<!--
+[Quang Vinh · script slide 06 · 1:10 — 15 s lệnh đo, 40 s so sánh bước 6, 15 s thư mục kết quả]
+Lệnh measure chạy cả ma trận và ghi log từng vòng. Đoạn quay đã cắt phần chờ. Ở tình huống bước sáu, cột trái cho thấy Baseline bắt đầu lại ở bước 1. Cột phải cho thấy DBOS thực thi từ bước 6 vì năm kết quả đầu đã có trong PostgreSQL. Trường reExecutedSteps đếm các bước xuất hiện ở cả hai lần chạy. Từ log của năm vòng, Thế Vinh sẽ trình bày kết quả tổng hợp.
+Dữ liệu: logs.afterRestart của K = 6, vòng 1, results/2026-12-15T02-25-41-985Z/run_1.json. Chạy lại npm run chaos -- baseline 6 / durable 6 ngày 19/12 cho cùng kết quả.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>05</span>Demo · <code style="letter-spacing:0;text-transform:none">npm run measure</code></div>
+    <h2 class="reveal d2" style="font-size:72px">Kill ở bước 6, rồi restart</h2>
+    <div class="cols" style="top:300px;gap:40px">
+        <div class="reveal d3">
+            <p class="lede c-base" style="font-size:32px;margin-bottom:16px"><b>Baseline</b> · bắt đầu lại ở bước <b>1</b></p>
+            <div class="term"><span class="g">── sau restart ──</span>
+<span class="k">Starting Step 1: Analyze request…</span>
+Starting Step 2: Fetch feedback chunk 1
+Starting Step 3: Summarize chunk 1
+<span class="g">…</span>
+Starting Step 6: Fetch feedback chunk 3
+Starting Step 7: Summarize chunk 3
+<span class="g">… Step 8–10 …</span>
+<span class="y">{…,"totalTokensUsed":750}</span></div>
+            <p class="lede" style="font-size:34px;margin-top:22px">chạy lại <b class="c-red">6</b> bước · <b class="c-red">3</b> lượt LLM</p>
+        </div>
+        <div class="reveal d4">
+            <p class="lede c-dbos" style="font-size:32px;margin-bottom:16px"><b>DBOS</b> · bắt đầu lại ở bước <b>6</b></p>
+            <div class="term"><span class="g">── sau restart ──</span>
+<span class="y">Recovering 1 workflows …</span>
+DBOS launched!
+Durable workflow ID: chaos-durable-k6-…
+<span class="k">Starting Step 6: Fetch feedback chunk 3</span>
+Starting Step 7: Summarize chunk 3
+<span class="g">… Step 8–10 …</span>
+<span class="y">{"workflowID":…,"totalTokensUsed":750}</span></div>
+            <p class="lede" style="font-size:34px;margin-top:22px">chạy lại <b class="c-dbos">1</b> bước · <b class="c-dbos">0</b> lượt LLM</p>
+        </div>
+    </div>
+    <div class="foot">Trích <code>logs.afterRestart</code> · vòng 1 · K = 6 · <code>results/2026-12-15T02-25-41-985Z/run_1.json</code></div>
+    <div class="pageno">09 / 13</div>
+</section>
+
+<!-- ======================= 10 · RE-EXECUTION RESULTS ======================= -->
+<section class="slide" aria-label="Slide 10">
+<!--
+[Thế Vinh · script slide 07 · 0:45]
+Ở K bằng sáu, Baseline lặp sáu bước, trong đó ba bước LLM. DBOS chỉ lặp bước sáu, vốn là tool, nên số lượt LLM chạy lại bằng không. Khi dừng ở bước ba hoặc bảy, DBOS vẫn chỉ lặp một bước, nhưng lần này bước bị gián đoạn là LLM. Mẫu quan sát này giống nhau ở cả năm vòng.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>06</span>Kết quả · bước chạy lại</div>
+    <h2 class="reveal d2">DBOS chỉ lặp <span class="dbos">một bước</span> ở cả ba điểm crash</h2>
+    <div class="bars">
+        <div class="krow reveal d3">
+            <div class="k">Kill @ 3<small>bước LLM</small></div>
+            <div class="track"><div class="bar-b" style="width:30%">3</div><div class="bar-d" style="width:10%">1</div></div>
+            <div class="llm">LLM lặp lại<br><span class="c-base">Baseline <b>2</b></span> · <span class="c-dbos">DBOS <b>1</b></span></div>
+        </div>
+        <div class="krow reveal d4">
+            <div class="k c-red">Kill @ 6<small>bước Tool</small></div>
+            <div class="track"><div class="bar-b" style="width:60%">6</div><div class="bar-d" style="width:10%">1</div></div>
+            <div class="llm">LLM lặp lại<br><span class="c-base">Baseline <b>3</b></span> · <span class="c-dbos">DBOS <b>0</b></span></div>
+        </div>
+        <div class="krow reveal d5">
+            <div class="k">Kill @ 7<small>bước LLM</small></div>
+            <div class="track"><div class="bar-b" style="width:70%">7</div><div class="bar-d" style="width:10%">1</div></div>
+            <div class="llm">LLM lặp lại<br><span class="c-base">Baseline <b>4</b></span> · <span class="c-dbos">DBOS <b>1</b></span></div>
+        </div>
+    </div>
+    <div class="foot"><span class="c-base"><b>■</b> Baseline</span> · <span class="c-dbos"><b>■</b> DBOS</span> · median 5 vòng, min = max ở mọi ô · <code>summary.json</code></div>
+    <div class="pageno">10 / 13</div>
+</section>
+
+<!-- ======================= 11 · OVERHEAD ======================= -->
+<section class="slide" aria-label="Slide 11">
+<!--
+[Thế Vinh · script slide 08 · 0:40]
+Chi phí bổ sung trung vị là 13,3 mili giây mỗi bước, hay khoảng 133 mili giây cho workflow khoảng chín giây. Nhóm tính hiệu thời gian trong từng vòng rồi lấy trung vị của năm hiệu đã chia mười. Timer đo thời gian thực thi workflow, bỏ phần khởi động tiến trình và DBOS.launch().
+Số liệu: overhead theo vòng 9,8 · 13,3 · 14,9 · 14,6 · 13,3; Baseline median 9.028 ms (9.027–9.029), DBOS median 9.162 ms (9.125–9.178).
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>06</span>Kết quả · overhead</div>
+    <div class="reveal d2" style="position:absolute;left:184px;top:170px">
+        <div class="big c-dbos" style="font-size:300px">13,3</div>
+        <p style="font-family:var(--font-display);font-weight:800;font-size:56px;margin:28px 0 0 16px">ms / bước <span style="color:var(--muted);font-weight:700">· median</span></p>
+        <p class="lede" style="margin:28px 0 0 16px;width:780px">≈ 133 ms trên workflow ≈ 9 s<br><span style="color:var(--muted)">min 9,8 · max 14,9 · n = 5</span></p>
+    </div>
+    <!-- Dot chart: y axis 0–16 ms/bước over 420px → 26.25 px per ms. -->
+    <div class="reveal d3" style="position:absolute;left:1040px;top:300px">
+        <div class="dots">
+            <div class="gl" style="bottom:0"><span>0</span></div>
+            <div class="gl" style="bottom:105px"><span>4</span></div>
+            <div class="gl" style="bottom:210px"><span>8</span></div>
+            <div class="gl" style="bottom:315px"><span>12</span></div>
+            <div class="gl" style="bottom:420px"><span>16</span></div>
+            <div class="med" style="bottom:349px"><span>median 13,3</span></div>
+            <div class="pt" style="left:12%;bottom:257px;top:auto;margin:0 0 -13px -13px"><i>9,8</i></div>
+            <div class="pt" style="left:31%;bottom:349px;top:auto;margin:0 0 -13px -13px"><i>13,3</i></div>
+            <div class="pt" style="left:50%;bottom:391px;top:auto;margin:0 0 -13px -13px"><i>14,9</i></div>
+            <div class="pt" style="left:69%;bottom:383px;top:auto;margin:0 0 -13px -13px"><i>14,6</i></div>
+            <div class="pt" style="left:88%;bottom:349px;top:auto;margin:0 0 -13px -13px"><i>13,3</i></div>
+            <div class="xl" style="left:12%">Vòng 1</div><div class="xl" style="left:31%">Vòng 2</div><div class="xl" style="left:50%">Vòng 3</div><div class="xl" style="left:69%">Vòng 4</div><div class="xl" style="left:88%">Vòng 5</div>
+        </div>
+    </div>
+    <div class="foot">Không crash · Baseline 9.028 ms · DBOS 9.162 ms (median) · <code>results/2026-12-15T02-25-41-985Z/summary.json</code></div>
+    <div class="pageno">11 / 13</div>
+</section>
+
+<!-- ======================= 12 · WHEN IS IT WORTH IT ======================= -->
+<section class="slide" aria-label="Slide 12">
+<!--
+[Thế Vinh · script slide 09 · 0:40]
+Checkpoint hữu ích khi việc lặp các bước hoàn thành đắt hơn overhead phải trả trên mọi lượt chạy. Độ trễ đo được ở đây gắn với mock và Postgres cục bộ, nên hệ thống thật cần đo lại theo workload của mình. Nếu bước bị gián đoạn có thể gửi email hoặc tạo thanh toán, phần gọi dịch vụ vẫn cần idempotency để tránh thực hiện trùng.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>07</span>Khuyến nghị</div>
+    <h2 class="reveal d2">Khi nào checkpoint <em>đáng chi phí?</em></h2>
+    <div class="cols" style="top:380px">
+        <div class="col blue reveal d3">
+            <h3>Có lợi khi</h3>
+            <ul><li>Bước chậm hoặc tốn kém để lặp</li><li>Crash xảy ra đủ thường xuyên</li></ul>
+        </div>
+        <div class="col reveal d4">
+            <h3>Cân nhắc khi</h3>
+            <ul><li>Bước ngắn và rẻ</li><li>Crash hiếm, hoặc yêu cầu độ trễ nghiêm ngặt</li></ul>
+        </div>
+    </div>
+    <p class="lede reveal d5" style="position:absolute;left:var(--pad-x);top:800px;width:1500px"><span class="c-red">Side effect:</span> bước bị gián đoạn có thể chạy lại → cần khóa idempotency (ví dụ gửi email hai lần).</p>
+    <div class="foot">Phạm vi đo: mock, Postgres cục bộ, 5 vòng trên một máy, crash ở đầu bước. Chưa đo thời gian phục hồi đầu cuối.</div>
+    <div class="pageno">12 / 13</div>
+</section>
+
+<!-- ======================= 13 · CONCLUSION ======================= -->
+<section class="slide" aria-label="Slide 13">
+<!--
+[Thế Vinh · script slide 10 · 0:25]
+Với ba điểm crash đã thử, DBOS giữ được kết quả của các bước hoàn thành và chỉ lặp bước đang dở. Chi phí bổ sung trung vị là 13,3 mili giây mỗi bước. Repo có lệnh đo, log và bảng tổng hợp để người xem tái lập và kiểm tra. Cảm ơn thầy cô và các bạn.
+-->
+    <div class="grid"></div><div class="bar"></div>
+    <div class="kicker reveal d1"><span>08</span>Kết luận</div>
+    <div class="reveal d2" style="position:absolute;left:184px;top:170px">
+        <div class="big c-dbos" style="font-size:220px">1 <span style="font-size:72px;letter-spacing:-.02em">bước chạy lại</span></div>
+        <p class="lede" style="margin:18px 0 0 16px">với DBOS tại K = 3, 6, 7 · <span class="c-base"><b>Baseline: 3, 6, 7</b></span></p>
+    </div>
+    <div class="reveal d3" style="position:absolute;left:184px;top:500px">
+        <div class="big" style="font-size:220px">13,3 <span style="font-size:72px;letter-spacing:-.02em">ms / bước</span></div>
+        <p class="lede" style="margin:18px 0 0 16px">overhead trung vị khi không crash</p>
+    </div>
+    <div class="reveal d4" style="position:absolute;right:160px;top:170px;width:360px;text-align:center">
+        <img src="assets/s10-repo-qr.svg" alt="QR tới GitHub repo" style="width:360px;height:360px;display:block">
+        <p style="font-size:20px;color:var(--muted);margin-top:12px;line-height:1.4">github.com/AWAD-2Vinh-1Duong/<br>awad-seminar-a5-dbos</p>
+    </div>
+    <p class="lede reveal d5" style="position:absolute;left:var(--pad-x);bottom:150px;font-size:34px">Tái lập: Node.js 22 + Docker Compose → <code>npm ci</code> → <code>npm run measure</code></p>
+    <div class="foot">Cảm ơn thầy cô và các bạn.</div>
+    <div class="pageno">13 / 13</div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Fixed 1920×1080 stage scaled to the window; keyboard, wheel and swipe navigation;
+   progress bar outside the stage. Slide visibility uses .active/.visible only.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.current = 0;
+        this.wheelLock = false;
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.setupTouchNav();
+        const fromHash = parseInt(location.hash.replace('#', ''), 10);
+        this.show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+    }
+
+    /* Scale the whole stage uniformly; letterbox, never reflow. */
+    setupStageScale() {
+        const fit = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true') return;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+        });
+    }
+
+    setupWheelNav() {
+        addEventListener('wheel', (e) => {
+            if (this.wheelLock || Math.abs(e.deltaY) < 30) return;
+            this.wheelLock = true;
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+            setTimeout(() => (this.wheelLock = false), 700);
+        }, { passive: true });
+    }
+
+    setupTouchNav() {
+        let x0 = null;
+        addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+        addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    }
+
+    show(index) {
+        this.current = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((s, i) => {
+            s.classList.toggle('active', i === this.current);
+            s.classList.toggle('visible', i === this.current);
+        });
+        this.progress.style.width = `${((this.current + 1) / this.slides.length) * 100}%`;
+        history.replaceState(null, '', `#${this.current + 1}`);
+    }
+}
+/* export-pdf.sh drives the deck through window.presentation.goToSlide(index). */
+if (navigator.webdriver) document.documentElement.classList.add('export');
+SlidePresentation.prototype.goToSlide = function (index) { this.show(index); };
+const deck = new SlidePresentation();
+window.presentation = deck;
+
+/* ===========================================
+   INLINE EDITING (frontend-slides default)
+   Hover the top-left corner or press E; click text to edit; Ctrl+S saves the edited HTML.
+   Edits are also kept in localStorage per slide.
+   =========================================== */
+const editor = {
+    isActive: false,
+    key: 'a5-dbos-slides-edits',
+    targets: () => document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li, .slide .chip, .slide h3'),
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        this.targets().forEach((el) => el.setAttribute('contenteditable', this.isActive ? 'true' : 'false'));
+        if (!this.isActive) this.saveLocal();
+    },
+    saveLocal() {
+        const data = [...this.targets()].map((el) => el.innerHTML);
+        localStorage.setItem(this.key, JSON.stringify(data));
+    },
+    loadLocal() {
+        const raw = localStorage.getItem(this.key);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        const els = [...this.targets()];
+        if (data.length === els.length) els.forEach((el, i) => (el.innerHTML = data[i]));
+    },
+    download() {
+        this.targets().forEach((el) => el.removeAttribute('contenteditable'));
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'slides.html' });
+        a.click();
+        if (this.isActive) this.targets().forEach((el) => el.setAttribute('contenteditable', 'true'));
+    },
+};
+editor.loadLocal();
+
+const editToggle = document.getElementById('editToggle');
+const hotzone = document.querySelector('.edit-hotzone');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', (e) => {
+    const editing = e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true';
+    if ((e.key === 'e' || e.key === 'E') && !editing) editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); editor.saveLocal(); editor.download(); }
+});
+</script>
+</body>
+</html>

@@ -1,3 +1,6 @@
 node_modules/
 .env
 *.tmp
+# Slide skills, local copies only, do not commit: md-slides (github.com/zl190/md-slides, no license),
+# frontend-slides (github.com/zarazhangrui/frontend-slides, MIT)
+slides/slide-making_skills/

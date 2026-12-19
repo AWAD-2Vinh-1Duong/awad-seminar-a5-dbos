@@ -91,7 +91,7 @@ Hai lane cho cùng ví dụ crash ở bước 6. Thể hiện PostgreSQL ngay d�
 
 **Asset**
 
-[PLACEHOLDER S04 — Sơ đồ hai lane trước và sau crash. Mũi tên từ PostgreSQL về bước 1–5 ghi “dùng lại kết quả”, bước 6 ghi “thực thi lại”. Quang Vinh dựng.]
+![Sơ đồ hai lane sau crash ở bước 6](assets/s04-checkpoint-lanes.svg) — Baseline thực thi lại 1–10 (lặp 1–6); DBOS phát lại 1–5 từ PostgreSQL, thực thi lại bước 6 rồi chạy 7–10. Theo `logs.afterRestart` của K = 6 trong [run_1.json](../results/2026-12-15T02-25-41-985Z/run_1.json).
 
 **Lời thoại**
 
@@ -125,9 +125,9 @@ Dải trên trình bày ma trận thí nghiệm. Hai thẻ dưới dành cho đ�
 
 - Chạy phép đo đầy đủ: `npm ci` → `npm run measure` → `results/<timestamp>/`.
 - Cùng điểm dừng: `Starting Step 6`. So sánh **bước thực thi đầu tiên sau restart**.
-- **Baseline** — [PLACEHOLDER S06A — ảnh terminal, bước đầu sau restart: __, bước chạy lại: __, LLM chạy lại: __]
-- **Change / DBOS** — [PLACEHOLDER S06B — ảnh terminal, workflow ID: __, bước đầu sau restart: __, bước chạy lại: __, LLM chạy lại: __]
-- [PLACEHOLDER S06C — ảnh dòng kết thúc của `npm run measure` và thư mục kết quả thật: __]
+- **Baseline** — khối terminal trích `logs.afterRestart` (vòng 1, K = 6): bước đầu sau restart **1**, bước chạy lại **6**, LLM chạy lại **3**.
+- **Change / DBOS** — khối terminal trích `logs.afterRestart` (vòng 1, K = 6): workflow ID `chaos-durable-k6-1797301598697`, bước đầu sau restart **6**, bước chạy lại **1**, LLM chạy lại **0**.
+- đầu ra thật của `npm run analyze results/2026-12-15T02-25-41-985Z` (cùng bảng mà `npm run measure` in ở cuối), thư mục `results/2026-12-15T02-25-41-985Z/`. Kiểm tra lại ngày 19/12 bằng `npm run chaos -- baseline 6` và `npm run chaos -- durable 6` (Postgres tạm cổng 5455): cùng 1 / 6 / 3 và 6 / 1 / 0.
 
 **Chuẩn bị và quay — Quang Vinh**
 
@@ -176,7 +176,7 @@ Median của 5 vòng cho từng kịch bản. Mỗi ô có min = max. [Dữ li�
 
 **Asset tùy chọn**
 
-[PLACEHOLDER S08 — Biểu đồ 5 điểm theo vòng: 9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước. Thế Vinh dựng và ghi trục có đơn vị.] [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
+![Overhead theo vòng](assets/s08-overhead-by-round.png) — 5 điểm theo vòng (9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước), trục ms/bước, đường median 13,3. Bản vector: [s08-overhead-by-round.svg](assets/s08-overhead-by-round.svg). [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
 
 **Lời thoại**
 
@@ -214,7 +214,7 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 
 **Asset tùy chọn**
 
-[PLACEHOLDER S10 — QR trỏ tới GitHub repo. Thế Vinh kiểm tra bằng điện thoại sau khi xuất.]
+![QR tới GitHub repo](assets/s10-repo-qr.png) — QR trỏ tới https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos (đã giải mã lại khớp URL). Bản vector: [s10-repo-qr.svg](assets/s10-repo-qr.svg). Repo hiện đang private: phải chuyển sang public trước khi quay thì người xem mới mở được.
 
 **Lời thoại**
 
@@ -223,6 +223,6 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 ## Bàn giao deck
 
 - [ ] Cả nhóm điền các nội dung và tài liệu minh họa còn thiếu theo dải slide được phân công.
-- [ ] Quang Vinh dùng Claude Code và skill [md-slides](slide-making_skills/md-slides/.claude/skills/md-slides/SKILL.md) để dựng deck từ kịch bản, tải về `slides.md` và `slides.pdf`, rồi gửi bản PDF chung.
+- [x] Quang Vinh dùng Claude Code để dựng deck. Bản hiện hành (19/12): `slides/slides.html` theo skill **frontend-slides** (github.com/zarazhangrui/frontend-slides, MIT; preset Swiss Modern, mật độ thưa), 13 slide, lời thoại nằm trong comment đầu mỗi `<section>`; PDF xuất bằng `scripts/export-pdf.sh` của skill ra `slides/slides.pdf` và bản sao `slides.pdf` ở gốc repo. 13 slide vẫn giữ thứ tự 10 slide của kịch bản: Dương 1–4 (kịch bản 01–03), Quang Vinh 5–9 (04–06), Thế Vinh 10–13 (07–10). Bản Marp cũ (`slides/slides.md`) đã xóa ngày 19/12.
 - [ ] Cả nhóm chạy thử đủ ba phần với PDF và clip demo đã cắt, kiểm tra thời lượng, ảnh minh họa và khả năng đọc terminal.
 - [ ] Dương quay slide 01–03 (T13), Quang Vinh quay slide 04–06 (T14) và Thế Vinh quay slide 07–10 (T15). Mỗi người vừa chiếu PDF chung vừa trình bày phần mình.

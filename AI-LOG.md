@@ -1,5 +1,57 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 27 - 19/12/2026
+**Asked for:** "đánh dấu hoàn thành x task lun đi r hãy tạo PR": tick Quang Vinh's finished tasks and put the change in a pull request.
+
+**Tools used:** Claude Code (Opus 5.5), git, gh
+
+**Changed:** Ticked T07 (README, merged in PR #9) and T12 (slide deck, PR #10) in `tasks/checklist.md`, and T07 in `tasks/role-tasks.md` (T12 has no checkbox there). Committed on `docs/slides`, so the change joins the open PR #10 instead of a second PR.
+
+**Note:** Ticked at the author's request. Two items remain open from the logs: the default `db:reset` path of `npm run measure` (port 5432) is still untested (T07), and the team has not reviewed the deck yet (T12).
+
+
+# AI-LOG 26 - 19/12/2026
+**Asked for:** "xía slide cũ giúp tôi": delete the old slide deck.
+
+**Tools used:** Claude Code (Opus 5.5), git
+
+**Changed:** Removed `slides/slides.md` (Marp deck from AI-LOG 23–24) and `slides/visual-template-seminar-vi.md` with `git rm`; both stay in git history (commit 834bb8e). Updated the handoff line in `slides/slides-scripts.md` and `tasks/contexts/context-19-12-26.md`. The current deck is `slides/slides.html` with `slides/slides.pdf` and the root `slides.pdf`.
+
+**Kept:** `slides/assets/s04-checkpoint-lanes.svg` (still referenced by `slides-scripts.md`), the git-ignored local md-slides skill folder, and older AI-LOG entries (history). `tasks/role-tasks.md` still says `slides.md`; not edited because it is Dương's assignment document.
+
+
+# AI-LOG 25 - 19/12/2026
+**Asked for:** "bạn hãy kiểm tra xem những skill làm slide mới nhất và được đánh giá cao tải về và làm theo giúp tôi": find the newest, best-rated slide-making skills, download one and rebuild the deck following it.
+
+**Tools used:** Claude Code (Opus 5.5), `gh search repos` / `gh api`, git, Google Chrome headless, Playwright (installed by the skill's export script into a temp folder), pdftoppm
+
+**Changed:** Compared candidates by stars and last push: zarazhangrui/frontend-slides (~34.8k stars, MIT), anthropics/skills `pptx`, minorun365/minorun-marp-skill (~436 stars, pushed 12/12/2026), archlizheng/frontend-slides-editable, yoanbernabeu/slidev-skills. Read the SKILL.md of frontend-slides and minorun-marp before choosing. The author picked frontend-slides with low density / speaker-led. Followed its phases: generated three title-slide previews (Swiss Modern preset, Neo-Grid Bold template, custom dark "write-ahead log" design) and opened them in the browser; the author picked Swiss Modern. Built `slides/slides.html` (single file with the skill's `viewport-base.css` verbatim, 1920x1080 stage, keyboard/wheel/swipe navigation, progress bar, inline editing). It has 13 slides: the 10 script slides were split for low density, keeping the presenters' order (Dương 1–4, Quang Vinh 5–9, Thế Vinh 10–13). Narration is in an HTML comment per slide. Diagrams (step strip, restart lanes, bars, dot chart) are drawn in HTML/CSS from `summary.json`, `meta.json` and `run_1.json`; the QR reuses `slides/assets/s10-repo-qr.svg`. Exported with the skill's `scripts/export-pdf.sh` to `slides/slides.pdf` (13 pages, 1.2 MB) and copied it to the root `slides.pdf`. Copied the skill to `slides/slide-making_skills/frontend-slides/` (git-ignored).
+
+**Found / fixed:** The first export showed only the title slide; the other pages were blank or half-faded. The script navigates with `window.presentation.goToSlide()` and waits only about 0.6 s, while the deck's reveal animations last up to 1.4 s. Fixed in the deck (no change to the skill): it exposes `window.presentation.goToSlide` and disables transitions when `navigator.webdriver` is true; the progress bar and edit button are hidden in that mode. The script's final `xdg-open` blocked the shell, so the export was run from a copy with that line disabled.
+
+**Not done:** `slides/slides.md` (Marp) and `slides/visual-template-seminar-vi.md` from AI-LOG 24 were kept but no longer match the PDF; deleting them is left to the team. T12 is not ticked until the team reviews the deck. The skill's Vercel deploy step was not used.
+
+
+# AI-LOG 24 - 19/12/2026
+**Asked for:** "tải skill về và làm theo skill giúp tôi đi": download the md-slides skill named in `role-tasks.md` and rebuild the T12 deck following it.
+
+**Tools used:** Claude Code (Opus 5.5), `gh search repos`, git, Marp CLI 4.5.1, Google Chrome, pdftoppm
+
+**Changed:** Found the skill at https://github.com/zl190/md-slides (its tree has exactly `.claude/skills/md-slides/SKILL.md`; commit e5d3f55). Cloned it to a temporary folder, read `SKILL.md`, `TOOLS.md` and the visual templates (instructions only, no scripts), then copied `.claude/` to `slides/slide-making_skills/md-slides/` and git-ignored that folder (third-party, no license). Applied the skill to `slides/slides.md`: frontmatter starts with the `default-en.md` template unchanged (theme default, Noto Sans stack, `small-table`), seminar CSS appended after it; title slide uses `<!-- _class: lead -->` with the `#` title / `##` subtitle / date pattern; the last slide ends with content instead of a comment. Added the custom look `slides/visual-template-seminar-vi.md` (flavor: general, visual, vi, standard), as the skill's template README suggests. Built the PDF with the skill's command `marp slides.md -o slides.pdf --allow-local-files` (plus `--html`, `--no-stdin`), copied it to the root `slides.pdf`, and checked all 10 pages with `pdftoppm`. Slide content and numbers are unchanged from AI-LOG 23.
+
+**Rejected / found:** The earlier "marp --pdf hangs" was not a Chrome problem: Marp waits for stdin when not run in a terminal; `--no-stdin` fixes it, so the Chrome-print workaround in AI-LOG 23 is no longer used. The skill's Beamer/Pandoc/PPTX paths were not used (Marp is the skill's recommended tool). The skill files are not committed.
+
+
+# AI-LOG 23 - 19/12/2026
+**Asked for:** "ok tôi làm rồi á làm tiếp task tiếp theo giúp tôi": the next task of Quang Vinh, T12 (build the deck from `slides/slides-scripts.md`, save `slides/slides.md` and `slides/slides.pdf`). The md-slides `SKILL.md` named in `role-tasks.md` is not in the repo or on the machine; the author chose Marp instead, and a temporary Postgres on port 5455 for the demo data (port 5432 is taken by another project's container).
+
+**Tools used:** Claude Code (Opus 5.5), Marp CLI 4.5.1 (installed in a temporary folder, not added to `package.json`), Google Chrome headless for the PDF, Node.js 24.18.0, Docker (Postgres 16)
+
+**Changed:** Branch `docs/slides` (from `docs/slide-assets`, PR #8, merged with `main`). Added `slides/slides.md` (10 Marp slides, 16:9, the script's narration as speaker notes, Baseline dark grey / DBOS blue / crash red), `slides/slides.pdf` (10 pages) and the same PDF as `slides.pdf` at the repo root (it was a 0-byte placeholder). Added `slides/assets/s04-checkpoint-lanes.svg` (S04 diagram). S06 terminal blocks are excerpts of `logs.afterRestart` for K = 6, round 1, in `results/2026-12-15T02-25-41-985Z/run_1.json`, and the real output of `npm run analyze` on that folder (it rewrote `summary.json` with identical content). Re-ran `npm run chaos -- baseline 6` and `-- durable 6`: same counts (Baseline first step after restart 1, 6 re-executed steps, 3 LLM calls; DBOS 6, 1, 0). Filled the S04 and S06 placeholders in `slides-scripts.md` and ticked the deck handoff item. Every number on the slides was checked against `summary.json` / `meta.json`. Checked every page as an image; fixed overflow on slides 4 and 6 and the small text on slide 9.
+
+**Rejected / not verified:** No new measurement in `results/`. The 19/12 chaos re-run is not a metric and is only mentioned as a consistency check. Speaker notes are not in the PDF (Marp notes stay in `slides.md`). T12 is not ticked in `checklist.md`: the team has to review the deck first. The repo is still private, so the QR on slide 10 does not open for viewers (noted by Thế Vinh).
+
+
 # AI-LOG 22 - 15/12/2026 and 19/12/2026
 **Asked for:** Task T07: write `README.md` so that a fresh clone reproduces the measurement ("ok làm tiếp giúp tôi").
 
@@ -45,6 +97,16 @@ Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 **Completed:** Added the repository link, Introduction, System and execution mechanism, and Measurement method before the existing Findings. Documented the ten mock steps, baseline memory loss, DBOS output replay and state reconstruction, workflow identity, interrupted-step repetition, metric definitions and timing scope. Kept English consistent with the existing report. Marked T09 complete in both task lists and updated Dương's process log and today's context.
 
 **Validation:** Compared the description with both workflow implementations, runners, chaos/measurement/analysis scripts and recorded metadata. Existing Findings, Limitations and Recommendation retained verbatim; no code, mock parameters or raw results changed. No runtime tests needed for this documentation task. User explicitly authorized the REPORT.md edit (AGENTS.md Tier 2).
+
+# AI-LOG 15 - 19/12/2026
+**Asked for:** The two slide assets assigned to Thế Vinh in `slides/slides-scripts.md`: the S08 per-round overhead chart and the S10 QR code to the repo.
+
+**Tools used:** Claude Code (Opus 5.5), Node.js 22, npm packages `qrcode` 1.5.4 and `jsqr` 1.4.0 (installed outside the repo, not project dependencies), headless Chrome for SVG to PNG.
+
+**Changed:** Added `slides/assets/s08-overhead-by-round.{svg,png}`: a dot chart of the 5 per-round overhead values with a median line, generated by reading `checkpointOverheadMsPerStep` from `results/2026-12-15T02-25-41-985Z/summary.json` (no values typed by hand). Added `slides/assets/s10-repo-qr.{svg,png}` for the GitHub repo URL; the PNG was decoded back with `jsqr` and matches the URL. Replaced the two placeholders in `slides/slides-scripts.md` with links to these files.
+
+**Rejected:** Adding `qrcode` or a chart library to `package.json` (not needed to reproduce the measurement). Flagged instead of changing: the repo is private, so the QR will not open for viewers until a human makes it public.
+
 
 # AI-LOG 14 - 15/12/2026
 **Asked for:** Task T11: write the Findings and Recommendation part of `REPORT.md` from the T06 summary, including measurement limits and when not to use durable execution. Go-ahead given by Thế Vinh in chat; Dương still reviews it in the PR (AGENTS.md Tier 2).
