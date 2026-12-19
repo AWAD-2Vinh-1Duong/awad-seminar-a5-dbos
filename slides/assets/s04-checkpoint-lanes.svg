@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'Noto Sans', Inter, 'Segoe UI', Arial, sans-serif">
+  <!-- S04: what each engine executes after a SIGKILL at "Starting Step 6".
+       Source: results/2026-12-15T02-25-41-985Z/run_1.json (killAt 6, logs.afterRestart). -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f6feb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+
+  <!-- column headers -->
+  <text x="250" y="34" font-size="20" fill="#666666">Sau khi khởi động lại (crash lúc bắt đầu bước 6)</text>
+
+  <!-- Baseline lane -->
+  <text x="20" y="104" font-size="24" font-weight="700" fill="#3d3d3d">Baseline</text>
+  <text x="20" y="130" font-size="16" fill="#666666">Node.js thuần</text>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <g fill="#3d3d3d" stroke="none">
+      <rect x="250" y="70" width="80" height="64" rx="10"/>
+      <rect x="342" y="70" width="80" height="64" rx="10"/>
+      <rect x="434" y="70" width="80" height="64" rx="10"/>
+      <rect x="526" y="70" width="80" height="64" rx="10"/>
+      <rect x="618" y="70" width="80" height="64" rx="10"/>
+    </g>
+    <rect x="710" y="70" width="80" height="64" rx="10" fill="#3d3d3d" stroke="#d1242f" stroke-width="5"/>
+    <g fill="#3d3d3d">
+      <rect x="802" y="70" width="80" height="64" rx="10"/>
+      <rect x="894" y="70" width="80" height="64" rx="10"/>
+      <rect x="986" y="70" width="80" height="64" rx="10"/>
+      <rect x="1078" y="70" width="80" height="64" rx="10"/>
+    </g>
+    <g fill="#ffffff">
+      <text x="290" y="110">1</text><text x="382" y="110">2</text><text x="474" y="110">3</text>
+      <text x="566" y="110">4</text><text x="658" y="110">5</text><text x="750" y="110">6</text>
+      <text x="842" y="110">7</text><text x="934" y="110">8</text><text x="1026" y="110">9</text>
+      <text x="1118" y="110">10</text>
+    </g>
+  </g>
+  <path d="M250 150 H790" stroke="#3d3d3d" stroke-width="3" fill="none"/>
+  <path d="M250 142 V158 M790 142 V158" stroke="#3d3d3d" stroke-width="3"/>
+  <text x="520" y="182" font-size="19" fill="#3d3d3d" text-anchor="middle">thực thi lại bước 1–6 (6 bước, 3 lượt LLM)</text>
+
+  <!-- DBOS lane -->
+  <text x="20" y="274" font-size="24" font-weight="700" fill="#1f6feb">Change</text>
+  <text x="20" y="300" font-size="16" fill="#666666">DBOS workflow</text>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <g fill="#e7f0fe" stroke="#1f6feb" stroke-width="2" stroke-dasharray="6 5">
+      <rect x="250" y="240" width="80" height="64" rx="10"/>
+      <rect x="342" y="240" width="80" height="64" rx="10"/>
+      <rect x="434" y="240" width="80" height="64" rx="10"/>
+      <rect x="526" y="240" width="80" height="64" rx="10"/>
+      <rect x="618" y="240" width="80" height="64" rx="10"/>
+    </g>
+    <rect x="710" y="240" width="80" height="64" rx="10" fill="#1f6feb" stroke="#d1242f" stroke-width="5"/>
+    <g fill="#1f6feb">
+      <rect x="802" y="240" width="80" height="64" rx="10"/>
+      <rect x="894" y="240" width="80" height="64" rx="10"/>
+      <rect x="986" y="240" width="80" height="64" rx="10"/>
+      <rect x="1078" y="240" width="80" height="64" rx="10"/>
+    </g>
+    <g fill="#1f6feb">
+      <text x="290" y="280">1</text><text x="382" y="280">2</text><text x="474" y="280">3</text>
+      <text x="566" y="280">4</text><text x="658" y="280">5</text>
+    </g>
+    <g fill="#ffffff">
+      <text x="750" y="280">6</text><text x="842" y="280">7</text><text x="934" y="280">8</text>
+      <text x="1026" y="280">9</text><text x="1118" y="280">10</text>
+    </g>
+  </g>
+  <text x="750" y="226" font-size="18" font-weight="700" fill="#d1242f" text-anchor="middle">thực thi lại</text>
+
+  <!-- PostgreSQL cylinder -->
+  <g transform="translate(384 400)">
+    <path d="M0 18 V92 A90 18 0 0 0 180 92 V18" fill="#e7f0fe" stroke="#1f6feb" stroke-width="3"/>
+    <ellipse cx="90" cy="18" rx="90" ry="18" fill="#ffffff" stroke="#1f6feb" stroke-width="3"/>
+    <text x="90" y="72" font-size="22" font-weight="700" fill="#1f6feb" text-anchor="middle">PostgreSQL</text>
+    <text x="90" y="98" font-size="16" fill="#1f6feb" text-anchor="middle">checkpoint bước 1–5</text>
+  </g>
+  <g stroke="#1f6feb" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M430 402 L295 310"/>
+    <path d="M450 400 L385 310"/>
+    <path d="M474 398 V310"/>
+    <path d="M498 400 L560 310"/>
+    <path d="M518 402 L650 310"/>
+  </g>
+  <text x="600" y="372" font-size="19" fill="#1f6feb">dùng lại kết quả đã lưu, callback không chạy</text>
+
+  <!-- legend -->
+  <g font-size="16" fill="#3d3d3d">
+    <rect x="820" y="420" width="22" height="22" rx="4" fill="#3d3d3d"/><text x="852" y="437">Baseline thực thi</text>
+    <rect x="820" y="452" width="22" height="22" rx="4" fill="#1f6feb"/><text x="852" y="469">DBOS thực thi</text>
+    <rect x="820" y="484" width="22" height="22" rx="4" fill="#e7f0fe" stroke="#1f6feb" stroke-width="2" stroke-dasharray="4 3"/><text x="852" y="501">DBOS phát lại từ checkpoint</text>
+    <rect x="820" y="516" width="22" height="22" rx="4" fill="#ffffff" stroke="#d1242f" stroke-width="4"/><text x="852" y="533">bước đang chạy lúc SIGKILL</text>
+  </g>
+</svg>

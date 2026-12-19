@@ -91,7 +91,7 @@ Hai lane cho cùng ví dụ crash ở bước 6. Thể hiện PostgreSQL ngay d�
 
 **Asset**
 
-[PLACEHOLDER S04 — Sơ đồ hai lane trước và sau crash. Mũi tên từ PostgreSQL về bước 1–5 ghi “dùng lại kết quả”, bước 6 ghi “thực thi lại”. Quang Vinh dựng.]
+![Sơ đồ hai lane sau crash ở bước 6](assets/s04-checkpoint-lanes.svg) — Baseline thực thi lại 1–10 (lặp 1–6); DBOS phát lại 1–5 từ PostgreSQL, thực thi lại bước 6 rồi chạy 7–10. Theo `logs.afterRestart` của K = 6 trong [run_1.json](../results/2026-12-15T02-25-41-985Z/run_1.json).
 
 **Lời thoại**
 
@@ -125,9 +125,9 @@ Dải trên trình bày ma trận thí nghiệm. Hai thẻ dưới dành cho đ�
 
 - Chạy phép đo đầy đủ: `npm ci` → `npm run measure` → `results/<timestamp>/`.
 - Cùng điểm dừng: `Starting Step 6`. So sánh **bước thực thi đầu tiên sau restart**.
-- **Baseline** — [PLACEHOLDER S06A — ảnh terminal, bước đầu sau restart: __, bước chạy lại: __, LLM chạy lại: __]
-- **Change / DBOS** — [PLACEHOLDER S06B — ảnh terminal, workflow ID: __, bước đầu sau restart: __, bước chạy lại: __, LLM chạy lại: __]
-- [PLACEHOLDER S06C — ảnh dòng kết thúc của `npm run measure` và thư mục kết quả thật: __]
+- **Baseline** — khối terminal trích `logs.afterRestart` (vòng 1, K = 6): bước đầu sau restart **1**, bước chạy lại **6**, LLM chạy lại **3**.
+- **Change / DBOS** — khối terminal trích `logs.afterRestart` (vòng 1, K = 6): workflow ID `chaos-durable-k6-1797301598697`, bước đầu sau restart **6**, bước chạy lại **1**, LLM chạy lại **0**.
+- đầu ra thật của `npm run analyze results/2026-12-15T02-25-41-985Z` (cùng bảng mà `npm run measure` in ở cuối), thư mục `results/2026-12-15T02-25-41-985Z/`. Kiểm tra lại ngày 19/12 bằng `npm run chaos -- baseline 6` và `npm run chaos -- durable 6` (Postgres tạm cổng 5455): cùng 1 / 6 / 3 và 6 / 1 / 0.
 
 **Chuẩn bị và quay — Quang Vinh**
 
@@ -223,6 +223,6 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 ## Bàn giao deck
 
 - [ ] Cả nhóm điền các nội dung và tài liệu minh họa còn thiếu theo dải slide được phân công.
-- [ ] Quang Vinh dùng Claude Code và skill [md-slides](slide-making_skills/md-slides/.claude/skills/md-slides/SKILL.md) để dựng deck từ kịch bản, tải về `slides.md` và `slides.pdf`, rồi gửi bản PDF chung.
+- [x] Quang Vinh dùng Claude Code để dựng deck từ kịch bản, lưu `slides/slides.md` và `slides/slides.pdf` (bản sao ở `slides.pdf` gốc repo cho rubric), rồi gửi bản PDF chung. Skill md-slides không có trong repo nên deck dùng Marp; lời thoại nằm trong speaker notes của `slides.md`.
 - [ ] Cả nhóm chạy thử đủ ba phần với PDF và clip demo đã cắt, kiểm tra thời lượng, ảnh minh họa và khả năng đọc terminal.
 - [ ] Dương quay slide 01–03 (T13), Quang Vinh quay slide 04–06 (T14) và Thế Vinh quay slide 07–10 (T15). Mỗi người vừa chiếu PDF chung vừa trình bày phần mình.
