@@ -1,5 +1,17 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 22 - 15/12/2026 and 19/12/2026
+**Asked for:** Task T07: write `README.md` so that a fresh clone reproduces the measurement ("ok làm tiếp giúp tôi").
+
+**Asked for (19/12):** "đưa lên nhánh dev là được ko cần main đâu": commit T07 to a new branch `dev` (based on the updated `main`) and push it, without touching `main`. This entry was first numbered 14 locally and renumbered to 22 because `main` already had an AI-LOG 14.
+
+**Tools used:** Claude Code (Sonnet 5.5, then Opus 5.5), Node.js 24.18.0, Docker (Postgres 16)
+
+**Changed:** Rewrote `README.md` (committed on branch `dev`): prerequisites, the three commands (`git clone`, `npm ci`, `npm run measure`), what `measure` does, what output to expect, the other npm scripts, troubleshooting (port 5432 busy, own Postgres via `DBOS_SYSTEM_DATABASE_URL`) and a layout tree that matches the real files (the old tree listed `results/run_1.log` and wrong log paths). Verified in a clean `git clone` in a temporary folder: `npm ci` (0 vulnerabilities) and `npm run measure` finished with exit code 0 in 40 runs; no absolute paths in the raw files. Re-execution counts equal the reference run (baseline 3/6/7 steps and 2/3/4 LLM calls, DBOS 1/1/1 and 1/0/1). The overhead of this verification run was median 31 ms/step (min 28.1, max 34.1), against 13.3 in the committed run, so the README says that it varies with the machine. The verification results were not added to `results/`.
+
+**Rejected / not verified:** Port 5432 is used on this machine by another project's container (`techstore_postgres`), which was left running. The check therefore used a temporary Postgres on port 5455 through `DBOS_SYSTEM_DATABASE_URL`, so the `npm run db:reset` path of `measure` was NOT exercised here and still needs one test on a machine with a free port 5432. The temporary container was removed. `package.json` still says `engines.node >=20` while AGENTS.md says Node 22; the check ran on Node 24.18.0, not 22.
+
+
 # AI-LOG 21 - 16/12/2026
 **Asked for:** Stage and commit the verified Slide 02 timeline update.
 
