@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 27 - 19/12/2026
+**Asked for:** "đánh dấu hoàn thành x task lun đi r hãy tạo PR": tick Quang Vinh's finished tasks and put the change in a pull request.
+
+**Tools used:** Claude Code (Opus 5.5), git, gh
+
+**Changed:** Ticked T07 (README, merged in PR #9) and T12 (slide deck, PR #10) in `tasks/checklist.md`, and T07 in `tasks/role-tasks.md` (T12 has no checkbox there). Committed on `docs/slides`, so the change joins the open PR #10 instead of a second PR.
+
+**Note:** Ticked at the author's request. Two items remain open from the logs: the default `db:reset` path of `npm run measure` (port 5432) is still untested (T07), and the team has not reviewed the deck yet (T12).
+
+
 # AI-LOG 26 - 19/12/2026
 **Asked for:** "xía slide cũ giúp tôi": delete the old slide deck.
 
