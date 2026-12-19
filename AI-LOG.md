@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 26 - 19/12/2026
+**Asked for:** "xía slide cũ giúp tôi": delete the old slide deck.
+
+**Tools used:** Claude Code (Opus 5.5), git
+
+**Changed:** Removed `slides/slides.md` (Marp deck from AI-LOG 23–24) and `slides/visual-template-seminar-vi.md` with `git rm`; both stay in git history (commit 834bb8e). Updated the handoff line in `slides/slides-scripts.md` and `tasks/contexts/context-19-12-26.md`. The current deck is `slides/slides.html` with `slides/slides.pdf` and the root `slides.pdf`.
+
+**Kept:** `slides/assets/s04-checkpoint-lanes.svg` (still referenced by `slides-scripts.md`), the git-ignored local md-slides skill folder, and older AI-LOG entries (history). `tasks/role-tasks.md` still says `slides.md`; not edited because it is Dương's assignment document.
+
+
 # AI-LOG 25 - 19/12/2026
 **Asked for:** "bạn hãy kiểm tra xem những skill làm slide mới nhất và được đánh giá cao tải về và làm theo giúp tôi": find the newest, best-rated slide-making skills, download one and rebuild the deck following it.
 
