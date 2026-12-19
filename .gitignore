@@ -1,3 +1,5 @@
 node_modules/
 .env
 *.tmp
+# md-slides skill (github.com/zl190/md-slides, no license): local copy only, do not commit
+slides/slide-making_skills/

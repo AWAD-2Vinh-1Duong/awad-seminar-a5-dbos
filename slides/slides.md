@@ -1,12 +1,17 @@
 ---
 marp: true
-size: 16:9
+theme: default
 paginate: true
+size: 16:9
 title: Durable Execution for Long-Running Agents with DBOS
 footer: Seminar A5 · DBOS Durable Execution
 style: |
   section {
-    font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+    font-family: 'Noto Sans', 'Helvetica Neue', sans-serif;
+  }
+  section.small-table table { font-size: 0.85em; }
+  /* Seminar additions: see slides/visual-template-seminar-vi.md */
+  section {
     font-size: 26px;
     color: #191919;
     background: #ffffff;
@@ -50,21 +55,23 @@ style: |
   .term .y { color: #e3b341; }
   .big { font-size: 96px; font-weight: 800; color: #1f6feb; line-height: 1; }
   .big small { font-size: 34px; font-weight: 600; }
-  section.title { justify-content: center; text-align: center; }
-  section.title h1 { font-size: 52px; }
-  section.title p { font-size: 26px; color: #3d3d3d; }
+  section.lead { justify-content: center; text-align: center; }
+  section.lead h1 { font-size: 52px; margin-bottom: 8px; }
+  section.lead h2 { font-size: 28px; color: #3d3d3d; font-weight: 400; }
+  section.lead p { font-size: 26px; color: #3d3d3d; }
 ---
 
-<!-- _class: title -->
+<!-- _class: lead -->
 <!-- _paginate: false -->
 
 # Durable Execution for Long-Running Agents with DBOS
-
-Seminar A5 · CSC13114 — Advanced Web Application Development
+## Seminar A5 · CSC13114 — Advanced Web Application Development
 
 **Dương · Quang Vinh · Thế Vinh**
 
 <span class="dbos">Một workflow 10 bước phục hồi thế nào sau khi tiến trình bị dừng?</span>
+
+**Date:** 2026-12
 
 <!--
 [Dương · 0:20]
@@ -325,9 +332,9 @@ Checkpoint hữu ích khi việc lặp các bước hoàn thành đắt hơn ove
 </div>
 </div>
 
-**Tái lập:** Node.js 22 + Docker Compose → `npm ci` → `npm run measure`
-
 <!--
 [Thế Vinh · 0:25]
 Với ba điểm crash đã thử, DBOS giữ được kết quả của các bước hoàn thành và chỉ lặp bước đang dở. Chi phí bổ sung trung vị là 13,3 mili giây mỗi bước. Repo có lệnh đo, log và bảng tổng hợp để người xem tái lập và kiểm tra. Cảm ơn thầy cô và các bạn.
 -->
+
+**Tái lập:** Node.js 22 + Docker Compose → `npm ci` → `npm run measure`

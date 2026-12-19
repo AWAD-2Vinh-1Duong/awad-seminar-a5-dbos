@@ -223,6 +223,6 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 ## Bàn giao deck
 
 - [ ] Cả nhóm điền các nội dung và tài liệu minh họa còn thiếu theo dải slide được phân công.
-- [x] Quang Vinh dùng Claude Code để dựng deck từ kịch bản, lưu `slides/slides.md` và `slides/slides.pdf` (bản sao ở `slides.pdf` gốc repo cho rubric), rồi gửi bản PDF chung. Skill md-slides không có trong repo nên deck dùng Marp; lời thoại nằm trong speaker notes của `slides.md`.
+- [x] Quang Vinh dùng Claude Code để dựng deck từ kịch bản, lưu `slides/slides.md` và `slides/slides.pdf` (bản sao ở `slides.pdf` gốc repo cho rubric), rồi gửi bản PDF chung. Deck theo skill md-slides (tải từ github.com/zl190/md-slides về `slides/slide-making_skills/`, chỉ giữ ở máy, không commit), giao diện riêng ở [visual-template-seminar-vi.md](visual-template-seminar-vi.md); lời thoại nằm trong speaker notes của `slides.md`.
 - [ ] Cả nhóm chạy thử đủ ba phần với PDF và clip demo đã cắt, kiểm tra thời lượng, ảnh minh họa và khả năng đọc terminal.
 - [ ] Dương quay slide 01–03 (T13), Quang Vinh quay slide 04–06 (T14) và Thế Vinh quay slide 07–10 (T15). Mỗi người vừa chiếu PDF chung vừa trình bày phần mình.
