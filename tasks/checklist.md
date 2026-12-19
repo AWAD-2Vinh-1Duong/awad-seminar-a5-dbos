@@ -23,7 +23,7 @@
 * [x] **[T06]** Viết script phân tích số liệu: Trích xuất độ trễ (overhead ms/step), đếm số bước/số lần gọi LLM phải chạy lại, và tính toán số liệu Trung vị (median) cùng Độ phân tán (spread).
 
 
-* [ ] **[T07]** Viết `README.md`: Cung cấp hướng dẫn step-by-step để một máy tính mới hoàn toàn (fresh clone) có thể chạy thành công lệnh measure.
+* [x] **[T07]** Viết `README.md`: Cung cấp hướng dẫn step-by-step để một máy tính mới hoàn toàn (fresh clone) có thể chạy thành công lệnh measure.
 
 
 
@@ -44,7 +44,7 @@
 
 **Giai đoạn 4: Trình bày & Đóng gói nộp bài (Presentation & Submission)**
 
-* [ ] **[T12]** Thiết kế slide thuyết trình và xuất ra file `slides.pdf`.
+* [x] **[T12]** Thiết kế slide thuyết trình và xuất ra file `slides.pdf`.
 
 
 * [ ] **[T13]** Quay video (Mở đầu): Trình bày vấn đề và câu hỏi nghiên cứu.

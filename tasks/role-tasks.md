@@ -15,7 +15,7 @@ Task đầu tiên (Quang Vinh và Thế Vinh thực hiện): Kiểm tra và đá
 **👤 Quang Vinh (Durable Execution & Môi trường chuẩn)**
 
 * [x] **[T03]** Tích hợp DBOS để biến kịch bản Agent thành Durable Workflow và chuẩn hóa môi trường local.
-* [ ] **[T07]** Viết tài liệu `README.md` đảm bảo 100% tái tạo lại được kết quả (reproducible).
+* [x] **[T07]** Viết tài liệu `README.md` đảm bảo 100% tái tạo lại được kết quả (reproducible).
 * [x] **[T10]** Rà soát fact-check và trích dẫn các công cụ sử dụng. Xem [tài liệu bàn giao cho báo cáo](../docs/fact-check.md).
 * [ ] **[T14]** Vừa chiếu slide 04–06 trong PDF chung vừa quay phần giải thích checkpoint, cách đo và demo Baseline/DBOS.
 * **Nhiệm vụ hàng ngày:** Điền nhật ký công việc vào `tasks/logs/quang-vinh-process-log.md`.
