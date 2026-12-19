@@ -1,5 +1,15 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 24 - 19/12/2026
+**Asked for:** "tải skill về và làm theo skill giúp tôi đi": download the md-slides skill named in `role-tasks.md` and rebuild the T12 deck following it.
+
+**Tools used:** Claude Code (Opus 5.5), `gh search repos`, git, Marp CLI 4.5.1, Google Chrome, pdftoppm
+
+**Changed:** Found the skill at https://github.com/zl190/md-slides (its tree has exactly `.claude/skills/md-slides/SKILL.md`; commit e5d3f55). Cloned it to a temporary folder, read `SKILL.md`, `TOOLS.md` and the visual templates (instructions only, no scripts), then copied `.claude/` to `slides/slide-making_skills/md-slides/` and git-ignored that folder (third-party, no license). Applied the skill to `slides/slides.md`: frontmatter starts with the `default-en.md` template unchanged (theme default, Noto Sans stack, `small-table`), seminar CSS appended after it; title slide uses `<!-- _class: lead -->` with the `#` title / `##` subtitle / date pattern; the last slide ends with content instead of a comment. Added the custom look `slides/visual-template-seminar-vi.md` (flavor: general, visual, vi, standard), as the skill's template README suggests. Built the PDF with the skill's command `marp slides.md -o slides.pdf --allow-local-files` (plus `--html`, `--no-stdin`), copied it to the root `slides.pdf`, and checked all 10 pages with `pdftoppm`. Slide content and numbers are unchanged from AI-LOG 23.
+
+**Rejected / found:** The earlier "marp --pdf hangs" was not a Chrome problem: Marp waits for stdin when not run in a terminal; `--no-stdin` fixes it, so the Chrome-print workaround in AI-LOG 23 is no longer used. The skill's Beamer/Pandoc/PPTX paths were not used (Marp is the skill's recommended tool). The skill files are not committed.
+
+
 # AI-LOG 23 - 19/12/2026
 **Asked for:** "ok tôi làm rồi á làm tiếp task tiếp theo giúp tôi": the next task of Quang Vinh, T12 (build the deck from `slides/slides-scripts.md`, save `slides/slides.md` and `slides/slides.pdf`). The md-slides `SKILL.md` named in `role-tasks.md` is not in the repo or on the machine; the author chose Marp instead, and a temporary Postgres on port 5455 for the demo data (port 5432 is taken by another project's container).
 

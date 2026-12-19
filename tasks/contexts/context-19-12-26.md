@@ -15,7 +15,7 @@
 
 ## Update (Quang Vinh): T12 deck (branch `docs/slides`, based on `docs/slide-assets` + `main`)
 - `slides/slides.md` is a Marp deck (10 slides, 16:9). Narration is in the speaker notes (HTML comments). `slides/slides.pdf` and the root `slides.pdf` are the same 10-page export.
-- Rebuild: `npx @marp-team/marp-cli@4.5.1 slides/slides.md --html --template bare -o slides/_preview.html`, then print it to PDF with Chrome headless (`google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=slides/slides.pdf file://<abs>/slides/_preview.html`) and delete `_preview.html`. `marp --pdf` hung on this machine. The deck uses the fonts Noto Sans and JetBrains Mono.
+- Rebuild: `npx @marp-team/marp-cli@4.5.1 --no-stdin slides/slides.md -o slides/slides.pdf --allow-local-files --html`, then `cp slides/slides.pdf slides.pdf`. `--no-stdin` is required when an agent runs it (Marp otherwise waits for stdin). Fonts: Noto Sans, JetBrains Mono.
 - New asset `slides/assets/s04-checkpoint-lanes.svg`. S06 shows excerpts of `logs.afterRestart` (round 1, K = 6) and real `npm run analyze` output; S04/S06 placeholders in `slides-scripts.md` are filled.
-- The md-slides SKILL.md referenced in `role-tasks.md` does not exist in the repo; Marp was used instead.
+- md-slides skill: downloaded from https://github.com/zl190/md-slides (commit e5d3f55, no license) into `slides/slide-making_skills/md-slides/.claude/` (the path in `role-tasks.md`), git-ignored, local only. Teammates who want it must clone it themselves. The deck follows it: `default-en` visual template frontmatter first, `_class: lead` only on the title slide, title pattern `#`/`##`/date, last slide ends with content, built with `marp ... --allow-local-files`, checked with `pdftoppm`. Seminar look and flavor in `slides/visual-template-seminar-vi.md`.
 - Open: team review of the PDF, then tick T12. Repo still private (QR).
