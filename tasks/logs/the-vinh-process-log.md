@@ -2,6 +2,16 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-19] (slide assets)
+* **Tasks Completed today:**
+  * Slide 08 chart `slides/assets/s08-overhead-by-round.{svg,png}` from `summary.json`; slide 10 QR `slides/assets/s10-repo-qr.{svg,png}` (decoded back, URL matches). Placeholders in `slides/slides-scripts.md` replaced.
+* **Issues / Blockers encountered:**
+  * The GitHub repo is private: the QR on slide 10 does not open for viewers until it is made public.
+  * The new `slides.pdf` from Quang Vinh (deadline 18/12) is not in the repo yet; recording T15 waits for it.
+* **Next steps for tomorrow:**
+  * Record T15 (slides 07–10) by 20/12; merge the team's clips into one video by 21/12.
+  * [Time spent: X hours]
+
 ## [2026-12-15] (T11)
 * **Tasks Completed today:**
   * [T11] `REPORT.md` (branch `docs/report-findings`): Findings (re-execution and overhead tables with median, min, max), break-even estimate, Limitations, Recommendation (when to use DBOS and when not to).

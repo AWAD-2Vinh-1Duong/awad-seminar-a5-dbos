@@ -176,7 +176,7 @@ Median của 5 vòng cho từng kịch bản. Mỗi ô có min = max. [Dữ li�
 
 **Asset tùy chọn**
 
-[PLACEHOLDER S08 — Biểu đồ 5 điểm theo vòng: 9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước. Thế Vinh dựng và ghi trục có đơn vị.] [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
+![Overhead theo vòng](assets/s08-overhead-by-round.png) — 5 điểm theo vòng (9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước), trục ms/bước, đường median 13,3. Bản vector: [s08-overhead-by-round.svg](assets/s08-overhead-by-round.svg). [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
 
 **Lời thoại**
 
@@ -214,7 +214,7 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 
 **Asset tùy chọn**
 
-[PLACEHOLDER S10 — QR trỏ tới GitHub repo. Thế Vinh kiểm tra bằng điện thoại sau khi xuất.]
+![QR tới GitHub repo](assets/s10-repo-qr.png) — QR trỏ tới https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos (đã giải mã lại khớp URL). Bản vector: [s10-repo-qr.svg](assets/s10-repo-qr.svg). Repo hiện đang private: phải chuyển sang public trước khi quay thì người xem mới mở được.
 
 **Lời thoại**
 
