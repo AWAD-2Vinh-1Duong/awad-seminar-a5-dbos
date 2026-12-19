@@ -1,5 +1,17 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 
+# AI-LOG 25 - 19/12/2026
+**Asked for:** "bạn hãy kiểm tra xem những skill làm slide mới nhất và được đánh giá cao tải về và làm theo giúp tôi": find the newest, best-rated slide-making skills, download one and rebuild the deck following it.
+
+**Tools used:** Claude Code (Opus 5.5), `gh search repos` / `gh api`, git, Google Chrome headless, Playwright (installed by the skill's export script into a temp folder), pdftoppm
+
+**Changed:** Compared candidates by stars and last push: zarazhangrui/frontend-slides (~34.8k stars, MIT), anthropics/skills `pptx`, minorun365/minorun-marp-skill (~436 stars, pushed 12/12/2026), archlizheng/frontend-slides-editable, yoanbernabeu/slidev-skills. Read the SKILL.md of frontend-slides and minorun-marp before choosing. The author picked frontend-slides with low density / speaker-led. Followed its phases: generated three title-slide previews (Swiss Modern preset, Neo-Grid Bold template, custom dark "write-ahead log" design) and opened them in the browser; the author picked Swiss Modern. Built `slides/slides.html` (single file with the skill's `viewport-base.css` verbatim, 1920x1080 stage, keyboard/wheel/swipe navigation, progress bar, inline editing). It has 13 slides: the 10 script slides were split for low density, keeping the presenters' order (Dương 1–4, Quang Vinh 5–9, Thế Vinh 10–13). Narration is in an HTML comment per slide. Diagrams (step strip, restart lanes, bars, dot chart) are drawn in HTML/CSS from `summary.json`, `meta.json` and `run_1.json`; the QR reuses `slides/assets/s10-repo-qr.svg`. Exported with the skill's `scripts/export-pdf.sh` to `slides/slides.pdf` (13 pages, 1.2 MB) and copied it to the root `slides.pdf`. Copied the skill to `slides/slide-making_skills/frontend-slides/` (git-ignored).
+
+**Found / fixed:** The first export showed only the title slide; the other pages were blank or half-faded. The script navigates with `window.presentation.goToSlide()` and waits only about 0.6 s, while the deck's reveal animations last up to 1.4 s. Fixed in the deck (no change to the skill): it exposes `window.presentation.goToSlide` and disables transitions when `navigator.webdriver` is true; the progress bar and edit button are hidden in that mode. The script's final `xdg-open` blocked the shell, so the export was run from a copy with that line disabled.
+
+**Not done:** `slides/slides.md` (Marp) and `slides/visual-template-seminar-vi.md` from AI-LOG 24 were kept but no longer match the PDF; deleting them is left to the team. T12 is not ticked until the team reviews the deck. The skill's Vercel deploy step was not used.
+
+
 # AI-LOG 24 - 19/12/2026
 **Asked for:** "tải skill về và làm theo skill giúp tôi đi": download the md-slides skill named in `role-tasks.md` and rebuild the T12 deck following it.
 
