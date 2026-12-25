@@ -2,9 +2,6 @@ Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
 # AI-LOG - 25/12/2026 — Self-assessment
 **Asked for:** Write `SELF_ASSESSMENT_REPORT.md` using the seminar rubric.
 
-**Tools used:** Codex, repository documents, Git status and PDF metadata.
-
-**Completed:** Filled all six rubric rows with provisional scores, evidence and limitations.
 
 # AI-LOG - 25/12/2026
 **Asked for:** Draft a plain-text Facebook post for group 23120190-23120202-23120242, including the research question, Vietnamese translation and results from the report, slide script and rubric.
