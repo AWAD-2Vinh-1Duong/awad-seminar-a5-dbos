@@ -1,15 +1,15 @@
 # Kịch bản slide T12 — Durable Execution for Long-Running Agents with DBOS
 
-**Thời lượng mục tiêu: 7:10**, gồm đoạn demo đã cắt và hai lượt chuyển người. Giới hạn 10 phút. Slide và lời thoại dùng tiếng Việt, giữ tên API, lệnh và thuật ngữ kỹ thuật bằng tiếng Anh.
+**Thời lượng mục tiêu: 7:35**, gồm đoạn demo đã cắt và hai lượt chuyển người. Giới hạn 10 phút. Slide và lời thoại dùng tiếng Việt, giữ tên API, lệnh và thuật ngữ kỹ thuật bằng tiếng Anh.
 
 Dùng khung 16:9. Giữ màu Baseline nhất quán (xám đậm), DBOS (xanh dương) và điểm crash (đỏ, kèm nhãn). Chép phần **Nội dung chiếu** lên slide, đưa **Lời thoại** vào speaker notes. Mọi ô `[PLACEHOLDER …]` là việc nhóm cần thay bằng asset hoặc thông tin thật trước khi xuất PDF.
 
 | Người phụ trách | Slide bổ sung nội dung và thuyết trình/quay | Phần việc | Thời lượng |
 |---|---|---|---:|
 | Dương | 01–03 | Mở đầu, câu hỏi nghiên cứu và workflow chung | 1:50 |
-| Quang Vinh | 04–06 | Vẽ cơ chế checkpoint, trình bày cách đo, quay demo Baseline và Change | 2:50 |
+| Quang Vinh | 04–06 | Vẽ cơ chế checkpoint, trình bày cách đo, quay demo Baseline và Change | 3:15 |
 | Thế Vinh | 07–10 | Đối chiếu số liệu, dựng bảng/biểu đồ, trình bày kết quả và kết luận | 2:30 |
-| **Tổng** | **10 slide** | | **7:10** |
+| **Tổng** | **10 slide** | | **7:35** |
 
 ## Slide 01 — Durable Execution for Long-Running Agents with DBOS · 0:20
 
@@ -75,7 +75,7 @@ Dùng hai hàng, mỗi hàng năm bước. Tô màu nhãn LLM và Tool, giữ s�
 
 > Agent lập kế hoạch, đọc và tóm tắt ba phần phản hồi, lấy tùy chọn người dùng rồi tổng hợp và lưu báo cáo mô phỏng. Hai bản chạy đúng mười thao tác này với cùng độ trễ giả lập. LLM nằm ở bước lẻ và tool ở bước chẵn. Quang Vinh sẽ giải thích khác biệt ở cách hai bản lưu tiến độ.
 
-## Slide 04 — DBOS dùng lại kết quả đã checkpoint · 0:55
+## Slide 04 — DBOS dùng lại kết quả đã checkpoint · 1:05
 
 **Bố cục**
 
@@ -95,9 +95,13 @@ Hai lane cho cùng ví dụ crash ở bước 6. Thể hiện PostgreSQL ngay d�
 
 **Lời thoại**
 
-> Ở Baseline, tiến trình chết thì trạng thái trong RAM mất theo. Ở Change, mỗi thao tác nằm trong một `DBOS.runStep`. Khi khởi động lại với cùng cơ sở dữ liệu, phiên bản ứng dụng và workflow ID, DBOS chạy lại thân workflow để dựng trạng thái từ đầu ra đã lưu. Callback của bước 1 đến 5 được bỏ qua. Bước 6 chưa lưu được kết quả nên callback chạy lại, rồi workflow tiếp tục các bước 7 đến 10.
+> Xin chào, mình là Phạm Quang Vinh. Tiếp theo, mình sẽ trình bày cơ chế checkpoint của DBOS, cách nhóm đo, và demo khi workflow bị kill ở bước sáu.
+>
+> Ở Baseline, tiến trình chết thì trạng thái trong RAM mất theo, nên lần chạy lại thực thi từ bước một. Ở Change, DBOS dùng lại kết quả của bước một đến năm từ PostgreSQL. Bước sáu chưa lưu được kết quả nên chạy lại, rồi workflow tiếp tục bước bảy đến mười.
+>
+> Ở Change, mỗi thao tác nằm trong một `DBOS.runStep`. Khi khởi động lại với cùng cơ sở dữ liệu, phiên bản ứng dụng và workflow ID, DBOS chạy lại thân workflow để dựng trạng thái từ đầu ra đã lưu. Callback của bước một đến năm được bỏ qua. Bước sáu chưa lưu được kết quả nên callback chạy lại.
 
-## Slide 05 — Thiết kế phép đo · 0:45
+## Slide 05 — Thiết kế phép đo · 1:00
 
 **Bố cục**
 
@@ -113,7 +117,13 @@ Dải trên trình bày ma trận thí nghiệm. Hai thẻ dưới dành cho đ�
 
 **Lời thoại**
 
-> Mỗi vòng chạy đầy đủ bốn kịch bản trên cả hai engine. Script chờ dòng báo bắt đầu bước rồi gửi SIGKILL. Một bước được tính chạy lại nếu nó xuất hiện trong log bắt đầu của cả hai lần chạy, kể cả bước đang dở lúc bị kill. Để đo overhead, nhóm lấy chênh lệch thời gian workflow giữa hai lượt không crash trong cùng vòng rồi chia mười.
+> Để đo, nhóm cho workflow chạy theo bốn kịch bản: một lần không crash, và ba lần bị kill đột ngột ở bước ba, sáu và bảy. Mỗi kịch bản chạy trên cả Baseline lẫn DBOS, lặp lại năm vòng, tổng cộng bốn mươi lượt. Script theo dõi log, thấy dòng "Starting Step" đúng bước cần kill thì gửi SIGKILL, rồi khởi động lại để xem engine phải làm lại bao nhiêu bước.
+>
+> Nhóm dùng hai chỉ số, đều đếm thẳng từ log.
+>
+> Chỉ số thứ nhất là số bước chạy lại. Một bước bị tính là chạy lại nếu dòng "Starting Step" của nó xuất hiện cả trước khi bị kill lẫn sau khi khởi động lại. Ví dụ kill ở bước sáu: Baseline làm lại cả sáu bước, còn DBOS chỉ làm lại bước sáu. Trong đó, các bước lẻ là bước gọi LLM, nên nhóm đếm riêng số lượt LLM bị gọi lại.
+>
+> Chỉ số thứ hai là overhead, tức cái giá phải trả cho việc lưu checkpoint. Nhóm lấy lượt không crash, đem thời gian của DBOS trừ thời gian của Baseline trong cùng vòng, rồi chia cho mười bước. Kết quả là số mili giây DBOS chậm hơn trên mỗi bước, báo cáo theo trung vị của năm vòng.
 
 ## Slide 06 — Demo crash ở bước 6 · 1:10
 
@@ -138,7 +148,11 @@ Dải trên trình bày ma trận thí nghiệm. Hai thẻ dưới dành cho đ�
 
 **Lời thoại**
 
-> Lệnh measure chạy cả ma trận và ghi log từng vòng. Đoạn quay đã cắt phần chờ. Ở tình huống bước sáu, cột trái cho thấy Baseline bắt đầu lại ở bước [__]. Cột phải cho thấy DBOS thực thi từ bước [__] vì năm kết quả đầu đã có trong PostgreSQL. Trường `reExecutedSteps` đếm các bước xuất hiện ở cả hai lần chạy. Từ log của năm vòng, Thế Vinh sẽ trình bày kết quả tổng hợp.
+> Lệnh `npm run measure` chạy cả ma trận và ghi log từng vòng. Ở đây nhóm demo riêng tình huống kill ở bước sáu cho cả hai engine.
+>
+> Cột trái là Baseline. Sau restart, bước đầu tiên là bước một, nên chạy lại sáu bước, trong đó ba lượt gọi LLM. Cột phải là DBOS. Sau restart, workflow thực thi từ bước sáu, vì năm kết quả đầu đã có trong PostgreSQL. Chỉ một bước chạy lại, và không có lượt LLM nào phải gọi lại. Trường `reExecutedSteps` đếm các bước xuất hiện ở cả hai lần chạy.
+>
+> Log đầy đủ của từng vòng nằm trong thư mục `results`. Từ log của năm vòng, Thế Vinh sẽ trình bày kết quả tổng hợp.
 
 ## Slide 07 — DBOS chạy lại một bước ở ba điểm crash · 0:45
 
