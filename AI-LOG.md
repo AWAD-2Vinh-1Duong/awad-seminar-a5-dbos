@@ -1,4 +1,20 @@
 Rule: Cập nhật AI Log mới nhất ở trên cùng (đầu file)
+# AI-LOG - 25/12/2026 — Self-assessment
+**Asked for:** Write `SELF_ASSESSMENT_REPORT.md` using the seminar rubric.
+
+**Tools used:** Codex, repository documents, Git status and PDF metadata.
+
+**Completed:** Filled all six rubric rows with provisional scores, evidence and limitations.
+
+# AI-LOG - 25/12/2026
+**Asked for:** Draft a plain-text Facebook post for group 23120190-23120202-23120242, including the research question, Vietnamese translation and results from the report, slide script and rubric.
+
+**Completed:** Wrote `personal/post.txt` in the seminar workspace. Checked the reported statistics against the reference summary and included a placeholder for the talk link, which is not present in the tracked TALK.md.
+
+# AI-LOG 28 - 21/12/2026
+**Asked for:** Create a README in each folder under `src` describing files at the same level.
+
+**Completed:** Added READMEs in `src`, `src/baseline`, `src/change`, and `src/scripts`, based on the current source. Checked file coverage and links; no runtime changes.
 
 # AI-LOG 27 - 19/12/2026
 **Asked for:** "đánh dấu hoàn thành x task lun đi r hãy tạo PR": tick Quang Vinh's finished tasks and put the change in a pull request.

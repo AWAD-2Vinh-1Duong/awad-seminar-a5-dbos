@@ -2,6 +2,19 @@
 Rule: Add the newest log on the top of the process-log fie
 Please log your daily progress using the format below. Add a new entry for every day you work on the project.
 
+## [2026-12-25] - Recording link and assessment
+* Added the supplied YouTube link to the assessment and Facebook draft. Revised the provisional talk score to 8/15; video playback and rubric details remain unverified.
+
+## [2026-12-25] - Self-assessment draft
+* Filled the six rubric criteria with provisional evidence-based scores and documented missing or unverified submission items. Recording score remains 0 pending verification.
+
+## [2026-12-25] - Facebook post draft
+* Prepared a plain-text seminar post with the research question, results and limitations. The public talk link remains to be added.
+
+## [2026-12-21] - Source documentation
+* Added READMEs to `src/` and its three subdirectories, describing the files alongside each README and their roles.
+* Checked descriptions against source and verified file coverage and relative links.
+
 ## [2026-12-16] - T12 preparation
 * **Completed:** Prepared `slides/slides-scripts.md` with 10 slides (7:10), three speaker assignments, slide copy, speaker notes and asset placeholders.
 * **Bàn giao T12–T15:** Cập nhật `tasks/role-tasks.md` và kịch bản theo phân công mới. Cả nhóm bổ sung nội dung, Quang Vinh xuất Markdown và PDF, rồi từng người quay phần slide đã giao.
