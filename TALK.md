@@ -1,5 +1,7 @@
 # Kịch bản slide T12 — Durable Execution for Long-Running Agents with DBOS
 
+**Video thuyết trình:** https://www.youtube.com/watch?v=UGKJHRuhMKw
+
 **Thời lượng mục tiêu: 7:35**, gồm đoạn demo đã cắt và hai lượt chuyển người. Giới hạn 10 phút. Slide và lời thoại dùng tiếng Việt, giữ tên API, lệnh và thuật ngữ kỹ thuật bằng tiếng Anh.
 
 Dùng khung 16:9. Giữ màu Baseline nhất quán (xám đậm), DBOS (xanh dương) và điểm crash (đỏ, kèm nhãn). Chép phần **Nội dung chiếu** lên slide, đưa **Lời thoại** vào speaker notes. Mọi ô `[PLACEHOLDER …]` là việc nhóm cần thay bằng asset hoặc thông tin thật trước khi xuất PDF.
@@ -46,7 +48,7 @@ Nửa trên là timeline ngắn. Nửa dưới có ba ô chỉ số.
 - **Hàng 1:** ① Lập kế hoạch ✓ → ② Lấy phản hồi phần 1 ✓ → ③ Tóm tắt phần 1 ✓ → ④ Lấy phản hồi phần 2 ✓ → ⑤ Tóm tắt phần 2 ✓
 - **Hàng 2:** ⑥ Lấy phản hồi phần 3 ⚡ → ⑦ Tóm tắt phần 3 → ⑧ Lấy tùy chọn → ⑨ Tổng hợp báo cáo → ⑩ Mô phỏng lưu báo cáo
 
-Tô xanh bước 1–5 (**đã hoàn thành**), đánh dấu đỏ ngay đầu bước 6 (**SIGKILL khi log in `Starting Step 6`**) và để xám bước 7–10 (**chưa bắt đầu**). Log trước khi dừng ghi `Completed Step` cho bước 1–5 và chỉ ghi `Starting Step 6` cho bước 6 ở cả hai engine. [Mã workflow](../src/baseline/agent.js) · [Log vòng 1](../results/2026-12-15T02-25-41-985Z/run_1.json).
+Tô xanh bước 1–5 (**đã hoàn thành**), đánh dấu đỏ ngay đầu bước 6 (**SIGKILL khi log in `Starting Step 6`**) và để xám bước 7–10 (**chưa bắt đầu**). Log trước khi dừng ghi `Completed Step` cho bước 1–5 và chỉ ghi `Starting Step 6` cho bước 6 ở cả hai engine. [Mã workflow](src/baseline/agent.js) · [Log vòng 1](results/2026-12-15T02-25-41-985Z/run_1.json).
 
 **Lời thoại**
 
@@ -91,7 +93,7 @@ Hai lane cho cùng ví dụ crash ở bước 6. Thể hiện PostgreSQL ngay d�
 
 **Asset**
 
-![Sơ đồ hai lane sau crash ở bước 6](assets/s04-checkpoint-lanes.svg) — Baseline thực thi lại 1–10 (lặp 1–6); DBOS phát lại 1–5 từ PostgreSQL, thực thi lại bước 6 rồi chạy 7–10. Theo `logs.afterRestart` của K = 6 trong [run_1.json](../results/2026-12-15T02-25-41-985Z/run_1.json).
+![Sơ đồ hai lane sau crash ở bước 6](slides/assets/s04-checkpoint-lanes.svg) — Baseline thực thi lại 1–10 (lặp 1–6); DBOS phát lại 1–5 từ PostgreSQL, thực thi lại bước 6 rồi chạy 7–10. Theo `logs.afterRestart` của K = 6 trong [run_1.json](results/2026-12-15T02-25-41-985Z/run_1.json).
 
 **Lời thoại**
 
@@ -144,7 +146,7 @@ Dải trên trình bày ma trận thí nghiệm. Hai thẻ dưới dành cho đ�
 1. Quay đầu và cuối của một lượt `npm run measure` đã chuẩn bị với Node.js 22 và Docker Compose. Lượt đo tham chiếu mất khoảng 8 phút, nên cắt đoạn chờ ở giữa. Kịch bản đầy đủ sử dụng Postgres riêng của repo hoặc Postgres thử nghiệm đã cấu hình.
 2. Để quay riêng tình huống bước 6, dùng `npm run chaos -- baseline 6` và `npm run chaos -- durable 6`. Chuẩn bị Postgres trước khi chạy lệnh durable, ví dụ `npm run db:up` cho cấu hình mặc định. CLI chaos in JSON tóm tắt, dùng `stepsAfterRestart[0]`, `reExecutedSteps` và `reExecutedLlmCalls` để điền các ô trên. Nếu cần ảnh các dòng `Starting Step` thực tế, lấy `logs.afterRestart` từ tệp `run_N.json` của phép đo đầy đủ.
 3. Chia 70 giây thành **15 giây** giới thiệu lệnh đo, **40 giây** so sánh hai kết quả bước 6, **15 giây** chỉ thư mục kết quả và chuyển người. Bản PDF dùng ảnh tĩnh, video dùng clip đã cắt.
-4. Đối chiếu ảnh với kịch bản bước 6 trong [run_1.json](../results/2026-12-15T02-25-41-985Z/run_1.json). Lượt tham chiếu có Baseline **1 / 6 / 3**, DBOS **6 / 1 / 0** theo thứ tự **bước đầu sau restart / bước chạy lại / LLM chạy lại**. Điền từ lần quay thật và giữ riêng khỏi bảng tổng hợp nếu dùng lượt đo khác.
+4. Đối chiếu ảnh với kịch bản bước 6 trong [run_1.json](results/2026-12-15T02-25-41-985Z/run_1.json). Lượt tham chiếu có Baseline **1 / 6 / 3**, DBOS **6 / 1 / 0** theo thứ tự **bước đầu sau restart / bước chạy lại / LLM chạy lại**. Điền từ lần quay thật và giữ riêng khỏi bảng tổng hợp nếu dùng lượt đo khác.
 
 **Lời thoại**
 
@@ -168,7 +170,7 @@ Bảng ở giữa. Làm nổi hàng K = 6 để nối với demo.
 | 6 · Tool | 6 | 1 | 3 | 0 |
 | 7 · LLM | 7 | 1 | 4 | 1 |
 
-Median của 5 vòng cho từng kịch bản. Mỗi ô có min = max. [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
+Median của 5 vòng cho từng kịch bản. Mỗi ô có min = max. [Dữ liệu tổng hợp](results/2026-12-15T02-25-41-985Z/summary.json).
 
 **Lời thoại**
 
@@ -190,7 +192,7 @@ Median của 5 vòng cho từng kịch bản. Mỗi ô có min = max. [Dữ li�
 
 **Asset tùy chọn**
 
-![Overhead theo vòng](assets/s08-overhead-by-round.png) — 5 điểm theo vòng (9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước), trục ms/bước, đường median 13,3. Bản vector: [s08-overhead-by-round.svg](assets/s08-overhead-by-round.svg). [Dữ liệu tổng hợp](../results/2026-12-15T02-25-41-985Z/summary.json).
+![Overhead theo vòng](slides/assets/s08-overhead-by-round.png) — 5 điểm theo vòng (9,8 · 13,3 · 14,9 · 14,6 · 13,3 ms/bước), trục ms/bước, đường median 13,3. Bản vector: [s08-overhead-by-round.svg](slides/assets/s08-overhead-by-round.svg). [Dữ liệu tổng hợp](results/2026-12-15T02-25-41-985Z/summary.json).
 
 **Lời thoại**
 
@@ -224,11 +226,11 @@ Hai số liệu lớn ở nửa trên, repo và lệnh chạy ở chân slide.
 - **1 bước chạy lại** với DBOS tại K = 3, 6, 7; Baseline lần lượt **3, 6, 7**.
 - **13,3 ms/bước** overhead trung vị trong các lượt không crash.
 - Tái lập: Node.js 22 + Docker Compose → `npm ci` → `npm run measure`.
-- [Mã nguồn và báo cáo](https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos) · [Kết quả tham chiếu](../results/2026-12-15T02-25-41-985Z/summary.json)
+- [Mã nguồn và báo cáo](https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos) · [Kết quả tham chiếu](results/2026-12-15T02-25-41-985Z/summary.json)
 
 **Asset tùy chọn**
 
-![QR tới GitHub repo](assets/s10-repo-qr.png) — QR trỏ tới https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos (đã giải mã lại khớp URL). Bản vector: [s10-repo-qr.svg](assets/s10-repo-qr.svg). Repo hiện đang private: phải chuyển sang public trước khi quay thì người xem mới mở được.
+![QR tới GitHub repo](slides/assets/s10-repo-qr.png) — QR trỏ tới https://github.com/AWAD-2Vinh-1Duong/awad-seminar-a5-dbos (đã giải mã lại khớp URL). Bản vector: [s10-repo-qr.svg](slides/assets/s10-repo-qr.svg). Repo hiện đang private: phải chuyển sang public trước khi quay thì người xem mới mở được.
 
 **Lời thoại**
 
